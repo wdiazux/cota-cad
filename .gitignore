@@ -1,0 +1,25 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+.direnv/
+.vercel/
+shots/
+.merge-build.log
+media-src/
+.DS_Store
+
+# Private: plans, instructions and tools of the team. To publish one of them, remove its line.
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+PLAN.md
+START.md
+plans/
+rigs/
+justfile
+env/
+.envrc
+.mcp.json
