@@ -30,7 +30,7 @@ export function EngineLabel({ engine }: { engine: Engine }) {
 export function ReplicateCount({ count }: { count: number }) {
   const lang = useLang();
   return (
-    <span className="mono">
+    <span className="mono" style={{ display: "inline-flex", alignItems: "center", gap: "0.4em" }}>
       <Svg d="M8 8h11v11H8zM5 16V5h11" />
       {count === 1 ? t(lang, 'public.replicates.one') : t(lang, 'public.replicates', { count })}
     </span>
