@@ -2,11 +2,10 @@ import { chromium } from 'playwright';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const STEP_TIMEOUT = 15_000;
 const SAVE_TIMEOUT = 20_000;
-const PNG_BASE64 =
-  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
 
 const missing = ['DEMO_SITE', 'DEMO_SESSION'].filter((name) => !process.env[name]);
 if (missing.length) {
@@ -26,9 +25,8 @@ if (!storageKey) {
 
 const stamp = new Date().toISOString();
 const title = `Demo bracket ${stamp}`;
-const imagePath = join(tmpdir(), 'demo-concept.png');
+const imagePath = fileURLToPath(new URL('../public/media/examples/bracket.webp', import.meta.url));
 const skillPath = join(tmpdir(), 'demo-skill.md');
-writeFileSync(imagePath, Buffer.from(PNG_BASE64, 'base64'));
 writeFileSync(skillPath, '# Demo skill\n\n- Keep wall thickness at 3 mm.\n- Leave 0.2 mm clearance on every joint.\n');
 
 const consoleErrors = [];
