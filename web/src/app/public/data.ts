@@ -49,28 +49,28 @@ export function sortDesigns(rows: PublicDesign[]): PublicDesign[] {
 }
 
 /**
- * Live replicate counts from the `replications-feed` channel, by design id.
- * `connected` is true only while the channel is joined; when it is refused the counts stay those of the query.
+ * Live replicate counts, by design id. The public topic `replications-public` only says which design changed;
+ * the count is read again from `public_designs`, since anyone can send on a public topic.
+ * `connected` is true only while the channel is joined; otherwise the counts stay those of the page's query.
  */
 export function useLiveFeed(): { counts: Record<string, number>; connected: boolean } {
   const [counts, setCounts] = useState<Record<string, number>>({});
   const [connected, setConnected] = useState(false);
   useEffect(() => {
-    let channel: ReturnType<typeof supabase.channel> | null = null;
     let stopped = false;
-    supabase.realtime.setAuth().finally(() => {
-      if (stopped) return;
-      channel = supabase
-        .channel('replications-feed', { config: { private: true } })
-        .on('broadcast', { event: 'replicated' }, ({ payload }) => {
-          const { design_id, replicate_count } = payload as { design_id: string; replicate_count: number };
-          setCounts((c) => ({ ...c, [design_id]: replicate_count }));
-        })
-        .subscribe((status) => setConnected(status === 'SUBSCRIBED'));
-    });
+    const channel = supabase
+      .channel('replications-public')
+      .on('broadcast', { event: 'replicated' }, async ({ payload }) => {
+        const id = (payload as { design_id?: unknown }).design_id;
+        if (typeof id !== 'string') return;
+        const { data } = await supabase.from('public_designs').select('id,replicate_count').eq('id', id).maybeSingle();
+        if (stopped || !data?.id) return;
+        setCounts((c) => ({ ...c, [id]: data.replicate_count ?? 0 }));
+      })
+      .subscribe((status) => setConnected(status === 'SUBSCRIBED'));
     return () => {
       stopped = true;
-      if (channel) supabase.removeChannel(channel);
+      supabase.removeChannel(channel);
     };
   }, []);
   return { counts, connected };
