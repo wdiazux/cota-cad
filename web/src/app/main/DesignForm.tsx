@@ -742,15 +742,16 @@ function Editor({ userId, lang, loaded }: { userId: string; lang: Lang; loaded: 
             </p>
           )}
 
-          <Button
+          <button
             data-demo="save-design"
             type="submit"
-            variant="primary"
-            size="lg"
-            width="100%"
-            label={t(lang, saving ? 'app.form.saving' : 'app.form.save')}
-            isLoading={saving}
-          />
+            className="btn primary"
+            style={{ width: '100%', minHeight: 48 }}
+            aria-busy={saving}
+            disabled={saving}
+          >
+            {t(lang, saving ? 'app.form.saving' : 'app.form.save')}
+          </button>
         </div>
       </div>
 
