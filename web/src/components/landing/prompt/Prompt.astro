@@ -2,9 +2,180 @@
 import { t, type Lang } from '../../../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
+
+const K = 1.1;
+const OX = 93;
+const OY = 80;
+type P3 = [number, number, number];
+const pts = (list: P3[]) =>
+  list
+    .map(([x, y, z]) => `${(OX + (x - y) * 0.866 * K).toFixed(1)},${(OY + (x + y) * 0.5 * K - z * K).toFixed(1)}`)
+    .join(' ');
+const pt = ([x, y, z]: P3) => pts([[x, y, z]]).split(',').map(Number);
+
+const slabTop = pts([[0, 0, 8], [80, 0, 8], [80, 56, 8], [0, 56, 8]]);
+const slabRight = pts([[80, 0, 0], [80, 56, 0], [80, 56, 8], [80, 0, 8]]);
+const slabFront = pts([[0, 56, 0], [80, 56, 0], [80, 56, 8], [0, 56, 8]]);
+const backTop = pts([[0, 0, 64], [80, 0, 64], [80, 10, 64], [0, 10, 64]]);
+const backSlope = pts([[0, 10, 64], [80, 10, 64], [80, 38, 8], [0, 38, 8]]);
+const backEnd = pts([[80, 0, 8], [80, 0, 64], [80, 10, 64], [80, 38, 8]]);
+const slot = pts([[34, 38, 8], [46, 38, 8], [46, 29.6, 24.8], [34, 29.6, 24.8]]);
+
+const [dx1, dy1] = pt([0, 70, 0]);
+const [dx2, dy2] = pt([80, 70, 0]);
+const [ex1, ey1] = pt([0, 56, 0]);
+const [ex2, ey2] = pt([80, 56, 0]);
+
+const steps = [
+  { n: '01', title: t(lang, 'landing.prompt.step1Title'), body: t(lang, 'landing.prompt.step1Body') },
+  { n: '02', title: t(lang, 'landing.prompt.step2Title'), body: t(lang, 'landing.prompt.step2Body') },
+  { n: '03', title: t(lang, 'landing.prompt.step3Title'), body: t(lang, 'landing.prompt.step3Body') },
+];
+const lanes = [
+  { name: 'claude-code', w: 82 },
+  { name: 'codex', w: 56 },
+  { name: 'cursor', w: 68 },
+];
+const agents = ['claude-code', 'codex', 'pi', 'cursor'];
 ---
-<section id="prompt" class="section">
-  <div class="wrap">
-    <h2>{t(lang, 'landing.prompt.title')}</h2>
+<section id="prompt" class="section prompt">
+  <div class="wrap stack" style="--gap: var(--s7)">
+    <div class="stack head" data-reveal style="--gap: var(--s3)">
+      <p class="eyebrow">{t(lang, 'landing.prompt.eyebrow')}</p>
+      <h2>{t(lang, 'landing.prompt.title')}</h2>
+      <p class="lede">{t(lang, 'landing.prompt.body')}</p>
+    </div>
+
+    <ol class="grid-3 steps">
+      {steps.map((s, i) => (
+        <li class="card step" data-step={i + 1}>
+          <div class="num" aria-hidden="true">
+            <span class="mono">{s.n}</span>
+            {i < steps.length - 1 && <span class="link"></span>}
+          </div>
+
+          <div class="art grid-bg" aria-hidden="true">
+            {i === 0 && (
+              <div class="box">
+                <span class="mono gt">&gt;</span>
+                <p class="mono">{t(lang, 'landing.prompt.step1Example')}<span class="caret"></span></p>
+              </div>
+            )}
+            {i === 1 && (
+              <div class="lanes">
+                {lanes.map((l) => (
+                  <div class="lane">
+                    <span class="mono name">{l.name}</span>
+                    <span class="track"><span class="fill" style={`width:${l.w}%`}></span></span>
+                  </div>
+                ))}
+              </div>
+            )}
+            {i === 2 && (
+              <svg viewBox="0 0 200 170" width="200" height="170" fill="none" stroke-linejoin="round" stroke-linecap="round">
+                <g stroke="var(--accent)" stroke-width="1.75" vector-effect="non-scaling-stroke">
+                  <polygon points={slabTop} fill="var(--accent-tint)" vector-effect="non-scaling-stroke" />
+                  <polygon points={slabRight} vector-effect="non-scaling-stroke" />
+                  <polygon points={slabFront} vector-effect="non-scaling-stroke" />
+                  <polygon points={backEnd} vector-effect="non-scaling-stroke" />
+                  <polygon points={backSlope} vector-effect="non-scaling-stroke" />
+                  <polygon points={backTop} fill="var(--accent-tint)" vector-effect="non-scaling-stroke" />
+                  <polygon points={slot} fill="var(--bg-3)" vector-effect="non-scaling-stroke" />
+                </g>
+                <g stroke="var(--cta)" stroke-width="1.75" vector-effect="non-scaling-stroke">
+                  <line x1={ex1} y1={ey1 + 4} x2={dx1} y2={dy1 + 4} vector-effect="non-scaling-stroke" />
+                  <line x1={ex2} y1={ey2 + 4} x2={dx2} y2={dy2 + 4} vector-effect="non-scaling-stroke" />
+                  <line x1={dx1} y1={dy1} x2={dx2} y2={dy2} vector-effect="non-scaling-stroke" />
+                  <line x1={dx1 + 4} y1={dy1 - 4.6} x2={dx1 - 4} y2={dy1 + 4.6} vector-effect="non-scaling-stroke" />
+                  <line x1={dx2 + 4} y1={dy2 - 4.6} x2={dx2 - 4} y2={dy2 + 4.6} vector-effect="non-scaling-stroke" />
+                </g>
+              </svg>
+            )}
+          </div>
+
+          <h3>{s.title}</h3>
+          <p class="body">{s.body}</p>
+        </li>
+      ))}
+    </ol>
+
+    <div class="strip" data-reveal>
+      <h3 class="strip-title">{t(lang, 'landing.prompt.agentsTitle')}</h3>
+      <ul class="row chips">
+        <li>
+          <span class="badge pass">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+            {t(lang, 'landing.prompt.detected')}
+          </span>
+        </li>
+        {agents.map((a) => <li><span class="chip mono">{a}</span></li>)}
+        <li><span class="more">{t(lang, 'landing.prompt.agentsMore')}</span></li>
+      </ul>
+    </div>
   </div>
 </section>
+
+<style>
+  .head { max-width: 46rem; }
+  .steps { list-style: none; padding: 0; margin: 0; gap: var(--s5); }
+  .step { display: flex; flex-direction: column; gap: var(--s4); min-width: 0; }
+  .step h3 { margin: 0; }
+  .step .body { margin: 0; color: var(--text-muted); }
+
+  .num { display: flex; align-items: center; gap: var(--s3); color: var(--accent-text); font-size: 0.95rem; }
+  .link { position: relative; flex: 1; height: 1px; background: var(--line-strong); }
+  .link::after {
+    content: ''; position: absolute; right: 0; top: -4px;
+    width: 8px; height: 8px;
+    border-top: 1.75px solid var(--line-strong); border-right: 1.75px solid var(--line-strong);
+    transform: rotate(45deg); transform-origin: center;
+  }
+
+  .art {
+    display: grid; place-items: center;
+    min-height: 222px; padding: var(--s4);
+    background-color: var(--bg);
+    border: 1px solid var(--line); border-radius: var(--radius-control);
+    overflow: hidden;
+  }
+  .art svg { width: 100%; max-width: 220px; height: auto; }
+
+  .box {
+    display: flex; gap: var(--s2); align-items: flex-start;
+    width: 100%; padding: var(--s3) var(--s4);
+    background: var(--bg-3); border: 1px solid var(--line-strong); border-radius: var(--radius-control);
+    font-size: 0.9rem; line-height: 1.5;
+  }
+  .box p { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+  .gt { color: var(--cta); }
+  .caret { display: inline-block; width: 2px; height: 1.1em; margin-left: 2px; vertical-align: text-bottom; background: var(--accent); }
+
+  .lanes { display: flex; flex-direction: column; gap: var(--s2); width: 100%; }
+  .lane {
+    display: flex; align-items: center; gap: var(--s3);
+    padding: var(--s2) var(--s3);
+    background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius-control);
+  }
+  .name { flex: 0 0 6.2rem; font-size: 0.78rem; color: var(--text-muted); }
+  .track { flex: 1; height: 6px; border-radius: 999px; background: var(--bg-3); border: 1px solid var(--line); overflow: hidden; }
+  .fill { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+
+  .strip {
+    display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4) var(--s6);
+    padding: var(--s4) var(--s5);
+    background: var(--bg-3); border: 1px solid var(--line-strong); border-radius: var(--radius-panel);
+  }
+  .strip-title { margin: 0; font-size: 1rem; }
+  .chips { list-style: none; padding: 0; margin: 0; gap: var(--s2); }
+  .chip {
+    display: inline-flex; align-items: center; min-height: 28px; padding: 0 var(--s3);
+    font-size: 0.85rem; color: var(--text);
+    background: var(--bg); border: 1px solid var(--line-strong); border-radius: var(--radius-control);
+  }
+  .more { color: var(--text-muted); font-size: 0.9rem; }
+
+  @media (max-width: 820px) {
+    .art { min-height: 0; }
+    .art:has(svg) { min-height: 222px; }
+  }
+</style>

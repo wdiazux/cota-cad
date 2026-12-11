@@ -2,9 +2,122 @@
 import { t, type Lang } from '../../../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
+
+const rows = [
+  { key: 'skills', shared: true },
+  { key: 'agents', shared: false },
+  { key: 'image', shared: true },
+] as const;
 ---
-<section id="share" class="section">
-  <div class="wrap">
-    <h2>{t(lang, 'landing.share.title')}</h2>
+<section id="share" class="section share">
+  <div class="wrap split">
+    <div class="stack" data-reveal>
+      <span class="eyebrow">{t(lang, 'landing.share.eyebrow')}</span>
+      <h2>{t(lang, 'landing.share.title')}</h2>
+      <p class="lede">{t(lang, 'landing.share.body')}</p>
+      <div class="row">
+        <a class="btn primary" href="/app/explore">{t(lang, 'landing.share.cta')}</a>
+      </div>
+    </div>
+
+    <div class="card design" data-reveal>
+      <div class="sketch grid-bg" aria-hidden="true">
+        <svg viewBox="0 0 400 150" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+          <g stroke="var(--accent)">
+            <rect x="120" y="30" width="160" height="80" rx="10" />
+            <circle cx="142" cy="52" r="7" />
+            <circle cx="258" cy="52" r="7" />
+            <circle cx="142" cy="88" r="7" />
+            <circle cx="258" cy="88" r="7" />
+            <circle cx="200" cy="70" r="16" />
+          </g>
+          <g stroke="var(--text-muted)" stroke-dasharray="4 4">
+            <path d="M104 70H296M200 18V122" />
+          </g>
+          <g stroke="var(--cta)">
+            <path d="M120 130H280M120 124V136M280 124V136" />
+          </g>
+        </svg>
+      </div>
+      <ul class="rows">
+        {rows.map((r) => (
+          <li class="item">
+            <span class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                {r.key === 'skills' && <path d="M5 7h14M5 12h14M5 17h9" />}
+                {r.key === 'agents' && (<><circle cx="12" cy="8" r="3.5" /><path d="M5 20c0-4 3-6 7-6s7 2 7 6" /></>)}
+                {r.key === 'image' && (<><rect x="4" y="5" width="16" height="14" rx="2" /><path d="M4 16l5-5 4 4 2-2 5 5" /></>)}
+              </svg>
+            </span>
+            <span class="txt">
+              <strong>{t(lang, `landing.share.${r.key}`)}</strong>
+              <small>{t(lang, `landing.share.${r.key === 'image' ? 'imageBody' : `${r.key}Body`}`)}</small>
+            </span>
+            <span class="state">
+              <span class:list={['track', { on: r.shared }]} aria-hidden="true"><i></i></span>
+              <span class:list={['badge', { pass: r.shared }]}>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  {r.shared
+                    ? <path d="M5 12.5l4.5 4.5L19 7.5" />
+                    : (<><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></>)}
+                </svg>
+                {t(lang, r.shared ? 'landing.share.shared' : 'landing.share.private')}
+              </span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
   </div>
 </section>
+
+<style>
+  .design { padding: var(--s4); display: grid; gap: var(--s4); min-width: 0; }
+  .sketch { border: 1px solid var(--line); border-radius: var(--radius-panel); background-color: var(--bg); overflow: hidden; }
+  .sketch svg { display: block; width: 100%; height: auto; }
+  .rows { list-style: none; margin: 0; padding: 0; display: grid; }
+  .item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--s3);
+    padding-block: var(--s3);
+    border-top: 1px solid var(--line);
+  }
+  .ico {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid var(--line-strong);
+    background: var(--bg-3);
+    color: var(--accent-text);
+  }
+  .txt { display: grid; gap: 2px; min-width: 0; }
+  .txt small { color: var(--text-muted); line-height: 1.4; }
+  .state { display: inline-flex; align-items: center; gap: var(--s2); }
+  .track {
+    position: relative;
+    width: 34px;
+    height: 20px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--bg);
+  }
+  .track i {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--text-muted);
+  }
+  .track.on { border-color: var(--pass); background: var(--pass-tint); }
+  .track.on i { left: 17px; background: var(--pass); }
+  @media (max-width: 520px) {
+    .item { grid-template-columns: auto minmax(0, 1fr); }
+    .state { grid-column: 2; }
+  }
+</style>
