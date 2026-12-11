@@ -1,0 +1,23 @@
+---
+import type { Lang } from '../../i18n';
+import Hero from './hero/Hero.astro';
+import What from './what/What.astro';
+import Prompt from './prompt/Prompt.astro';
+import Reverse from './reverse/Reverse.astro';
+import Share from './share/Share.astro';
+import Examples from './examples/Examples.astro';
+import Status from './status/Status.astro';
+import Footer from './footer/Footer.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<main id="main">
+  <Hero lang={lang} />
+  <What lang={lang} />
+  <Prompt lang={lang} />
+  <Reverse lang={lang} />
+  <Share lang={lang} />
+  <Examples lang={lang} />
+  <Status lang={lang} />
+</main>
+<Footer lang={lang} />

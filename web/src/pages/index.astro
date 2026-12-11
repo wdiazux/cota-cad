@@ -1,13 +1,11 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
-    <meta name="commit" content={process.env.VERCEL_GIT_COMMIT_SHA ?? 'dev'} />
-    <title>Soon</title>
-  </head>
-  <body>
-    <p>Soon</p>
-  </body>
-</html>
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Landing from '../components/landing/Landing.astro';
+import { t, defaultLang } from '../i18n';
+const lang = defaultLang;
+---
+<Base title={t(lang, 'landing.meta.title')} description={t(lang, 'landing.meta.description')} lang={lang} path="/">
+  <SiteHeader lang={lang} />
+  <Landing lang={lang} />
+</Base>

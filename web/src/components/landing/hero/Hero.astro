@@ -1,0 +1,17 @@
+---
+import { t, type Lang } from '../../../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<section id="hero" class="section grid-bg" style="border-top:0">
+  <div class="wrap split">
+    <div class="stack">
+      <h1>{t(lang, 'landing.hero.title')}</h1>
+      <div class="row">
+        <a class="btn primary" href="/app/explore">{t(lang, 'landing.hero.cta.explore')}</a>
+        <a class="btn" href="/app/login">{t(lang, 'landing.hero.cta.signin')}</a>
+      </div>
+    </div>
+    <div id="hero-scene" data-scene style="aspect-ratio:1/1;width:100%"></div>
+  </div>
+</section>
