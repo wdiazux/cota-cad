@@ -1,0 +1,105 @@
+<div class="hero-scene" data-hero-scene aria-hidden="true">
+  <img class="still still-dark" src="/media/hero-dark.webp" width="1200" height="1200" alt="" decoding="async" fetchpriority="high" />
+  <img class="still still-light" src="/media/hero-light.webp" width="1200" height="1200" alt="" decoding="async" />
+  <canvas></canvas>
+</div>
+
+<style>
+  .hero-scene {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .still,
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .still-light,
+  canvas {
+    display: none;
+  }
+  :global([data-theme='light']) .still-dark {
+    display: none;
+  }
+  :global([data-theme='light']) .still-light {
+    display: block;
+  }
+  .hero-scene[data-live] canvas {
+    display: block;
+  }
+  .hero-scene[data-live] .still {
+    display: none;
+  }
+</style>
+
+<script>
+  import type { SceneHandle, Theme } from './scene';
+
+  const BUILD = 7000;
+  const HOLD = 5500;
+  const FADE = 600;
+  const CYCLE = BUILD + HOLD + FADE;
+
+  function start(root: HTMLElement) {
+    const canvas = root.querySelector('canvas')!;
+    const html = document.documentElement;
+    const theme = (): Theme => (html.dataset.theme === 'light' ? 'light' : 'dark');
+
+    import('./scene').then(({ mountScene }) => {
+      let scene: SceneHandle;
+      try {
+        root.dataset.live = '';
+        scene = mountScene(canvas, { theme: theme() });
+      } catch {
+        delete root.dataset.live;
+        return;
+      }
+
+      let visible = false;
+      let raf = 0;
+      let t0 = performance.now();
+
+      const frame = (now: number) => {
+        const t = (now - t0) % CYCLE;
+        scene.setProgress(Math.min(1, t / BUILD));
+        canvas.style.opacity = String(t > BUILD + HOLD ? 1 - (t - BUILD - HOLD) / FADE : Math.min(1, t / 250));
+        scene.render(now);
+        raf = requestAnimationFrame(frame);
+      };
+      const run = () => {
+        cancelAnimationFrame(raf);
+        if (visible && !document.hidden) raf = requestAnimationFrame(frame);
+      };
+
+      new IntersectionObserver(([e]) => {
+        visible = e.isIntersecting;
+        run();
+      }).observe(root);
+      document.addEventListener('visibilitychange', run);
+      new ResizeObserver(() => scene.resize()).observe(root);
+      window.addEventListener('site:theme', () => scene.setTheme(theme()));
+      document.fonts.ready.then(() => scene.setTheme(theme()));
+      window.addEventListener(
+        'pointermove',
+        (e) => {
+          const r = root.getBoundingClientRect();
+          const x = ((e.clientX - r.left) / r.width) * 2 - 1;
+          const y = ((e.clientY - r.top) / r.height) * 2 - 1;
+          scene.setPointer(Math.max(-1, Math.min(1, x)), Math.max(-1, Math.min(1, y)));
+        },
+        { passive: true },
+      );
+    });
+  }
+
+  const root = document.querySelector<HTMLElement>('[data-hero-scene]');
+  if (root && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const go = () => start(root);
+    if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 1500 });
+    else setTimeout(go, 300);
+  }
+</script>

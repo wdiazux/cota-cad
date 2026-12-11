@@ -2,7 +2,7 @@ import { define } from './core';
 
 export const common = define({
   en: {
-    'common.brand': 'Cota CAD',
+    'common.brand': 'Cota',
     'common.theme.toggle': 'Switch between dark and light theme',
     'common.skip': 'Skip to content',
     'common.loading': 'Loading',
