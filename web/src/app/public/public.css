@@ -9,3 +9,4 @@
   .design-card:hover img, .design-card:focus-visible img { transform: none; }
 }
 .design-card h2 { flex: 1; }
+.design-grid { display: grid; gap: var(--s5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }

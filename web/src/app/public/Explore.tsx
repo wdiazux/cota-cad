@@ -142,7 +142,7 @@ export default function Explore() {
     <div className="stack">
       <header className="stack" style={{ '--gap': 'var(--s2)' } as React.CSSProperties}>
         <h1>{t(lang, 'public.explore.title')}</h1>
-        <p style={{ color: 'var(--text-muted)', maxWidth: '65ch' }}>{t(lang, 'public.explore.lead')}</p>
+        <p className="lede" style={{ maxWidth: '60ch', margin: 0 }}>{t(lang, 'public.explore.lead')}</p>
       </header>
 
       <div className="row between" style={{ alignItems: 'flex-end' }}>
@@ -177,7 +177,7 @@ export default function Explore() {
       </div>
 
       {load.status === 'loading' && (
-        <div className="grid-3" aria-busy="true">
+        <div className="design-grid" aria-busy="true">
           <span role="status" className="sr-only">{t(lang, 'common.loading')}</span>
           {[0, 1, 2].map((i) => <SkeletonCard key={i} />)}
         </div>
@@ -223,7 +223,7 @@ export default function Explore() {
             </span>
             ) : null}
           </div>
-          <div className="grid-3">
+          <div className="design-grid">
             {rows.map((d) => <DesignCard key={d.id} design={d} count={live[d.id] ?? d.replicate_count} />)}
           </div>
         </>
