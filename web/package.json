@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "astro build"
+    "build": "tsc --noEmit && astro build"
   },
   "dependencies": {
     "@astrojs/react": "7.1.9",

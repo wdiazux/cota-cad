@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import App from '../../app/App';
+import { t, defaultLang } from '../../i18n';
+const lang = defaultLang;
+---
+<Base title={t(lang, 'common.brand')} lang={lang} path="/app/" noindex>
+  <App client:only="react">
+    <p slot="fallback" class="wrap" style="padding-block:48px">{t(lang, 'common.loading')}</p>
+  </App>
+</Base>
