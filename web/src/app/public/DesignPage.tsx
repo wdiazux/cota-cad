@@ -191,7 +191,7 @@ export default function DesignPage() {
   if (load.state === 'notFound' || load.state === 'error') {
     return (
       <div className="stack" role={load.state === 'error' ? 'alert' : undefined}>
-        <p>{t(lang, load.state === 'error' ? 'public.error.load' : 'public.design.notFound')}</p>
+        <p>{t(lang, load.state === 'error' ? 'public.design.error' : 'public.design.notFound')}</p>
         <div className="row">
           {load.state === 'error' && (
             <button type="button" className="btn" onClick={retry}>{t(lang, 'public.error.retry')}</button>
@@ -245,7 +245,7 @@ export default function DesignPage() {
   }
 
   return (
-    <article className="stack">
+    <article className="stack" style={{ gap: 'var(--s6)' }}>
       <Link to="/explore" className="mono">← {t(lang, 'public.design.back')}</Link>
 
       <div className="split" style={{ alignItems: 'start' }}>
@@ -292,13 +292,13 @@ export default function DesignPage() {
               </a>
             )}
           </div>
+          <p className="mono" style={{ color: 'var(--text-muted)', margin: 0 }}>{t(lang, 'public.replicate.combined')}</p>
           <div role="status">
             {message?.kind === 'signIn' && <a className="btn small" href={nextPath}>{message.text}</a>}
             {message && message.kind !== 'signIn' && (
               <span className={message.kind === 'done' ? 'badge pass' : 'badge fail'}>{message.text}</span>
             )}
           </div>
-          {session.user && <p className="mono" style={{ color: 'var(--text-muted)', margin: 0 }}>{t(lang, 'public.replicate.combined')}</p>}
         </div>
       </div>
 
