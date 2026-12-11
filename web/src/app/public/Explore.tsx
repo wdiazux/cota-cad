@@ -4,6 +4,7 @@ import { supabase } from '../../lib/supabase';
 import { t } from '../../i18n';
 import { useLang } from '../../i18n/react';
 import { ExampleBadge, KindLabel, EngineLabel, ReplicateCount } from './Badges';
+import './public.css';
 import { designColumns, imageUrl, sortDesigns, useLiveFeed, type DesignKind, type PublicDesign } from './data';
 
 type Load = { status: 'loading' } | { status: 'error' } | { status: 'ready'; rows: PublicDesign[] };
@@ -58,9 +59,10 @@ function DesignCard({ design, count }: { design: PublicDesign; count: number }) 
     <Link
       to={`/explore/${design.id}`}
       data-demo="explore-card"
-      className="card stack"
+      className="card stack design-card"
       style={{ color: 'inherit', textDecoration: 'none', minWidth: 0 }}
     >
+      <div className="design-card-frame">
       {src && !broken ? (
         <img
           onError={() => setBroken(true)}
@@ -74,6 +76,7 @@ function DesignCard({ design, count }: { design: PublicDesign; count: number }) 
       ) : (
         <Placeholder label={src ? design.title : undefined} />
       )}
+      </div>
       <div className="row" style={{ gap: 'var(--s2)' }}>
         {design.is_example && <ExampleBadge />}
         <span className="badge"><KindLabel kind={design.kind} /></span>
@@ -139,7 +142,7 @@ export default function Explore() {
     <div className="stack">
       <header className="stack" style={{ '--gap': 'var(--s2)' } as React.CSSProperties}>
         <h1>{t(lang, 'public.explore.title')}</h1>
-        <p style={{ color: 'var(--text-muted)', maxWidth: '65ch' }}>{t(lang, 'public.explore.lead')}</p>
+        <p className="lede" style={{ maxWidth: '60ch', margin: 0 }}>{t(lang, 'public.explore.lead')}</p>
       </header>
 
       <div className="row between" style={{ alignItems: 'flex-end' }}>
@@ -174,7 +177,7 @@ export default function Explore() {
       </div>
 
       {load.status === 'loading' && (
-        <div className="grid-3" aria-busy="true">
+        <div className="design-grid" aria-busy="true">
           <span role="status" className="sr-only">{t(lang, 'common.loading')}</span>
           {[0, 1, 2].map((i) => <SkeletonCard key={i} />)}
         </div>
@@ -208,7 +211,7 @@ export default function Explore() {
         <>
           <div className="row between">
             <p className="mono" role="status" style={{ color: 'var(--text-muted)' }}>
-              {t(lang, 'public.explore.results', { count: rows.length })}
+              {rows.length === 1 ? t(lang, 'public.explore.results.one') : t(lang, 'public.explore.results', { count: rows.length })}
             </p>
             {connected ? (
             <span className="badge pass">
@@ -220,7 +223,7 @@ export default function Explore() {
             </span>
             ) : null}
           </div>
-          <div className="grid-3">
+          <div className="design-grid">
             {rows.map((d) => <DesignCard key={d.id} design={d} count={live[d.id] ?? d.replicate_count} />)}
           </div>
         </>
