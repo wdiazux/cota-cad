@@ -211,7 +211,7 @@ export default function Explore() {
         <>
           <div className="row between">
             <p className="mono" role="status" style={{ color: 'var(--text-muted)' }}>
-              {t(lang, 'public.explore.results', { count: rows.length })}
+              {rows.length === 1 ? t(lang, 'public.explore.results.one') : t(lang, 'public.explore.results', { count: rows.length })}
             </p>
             {connected ? (
             <span className="badge pass">
