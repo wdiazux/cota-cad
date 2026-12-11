@@ -44,6 +44,6 @@ export interface DesignFileRow {
 
 export const engineLabels: Record<Engine, string> = {
   freecad: 'FreeCAD',
-  solidcraft: 'solidcraft',
+  solidcraft: 'SolidCraft',
   openscad: 'OpenSCAD',
 };
