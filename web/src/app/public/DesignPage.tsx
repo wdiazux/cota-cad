@@ -50,13 +50,26 @@ async function combinedMarkdown(design: PublicDesign, files: DesignFile[], promp
   return `${parts.join('\n\n')}\n`;
 }
 
-function ImagePlaceholder() {
+function ImagePlaceholder({ label }: { label?: string }) {
   return (
-    <svg viewBox="0 0 320 200" width="100%" style={{ display: 'block', height: 'auto' }} aria-hidden="true" focusable="false">
+    <svg viewBox="0 0 320 200" width="100%" style={{ display: 'block', height: 'auto' }} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true} focusable="false">
       <rect x="1" y="1" width="318" height="198" rx="8" fill="none" stroke="var(--line-strong)" strokeDasharray="6 6" />
       <path d="M110 140l50-70 50 70z" fill="none" stroke="var(--text-muted)" strokeWidth="2" strokeLinejoin="round" />
       <circle cx="205" cy="70" r="10" fill="none" stroke="var(--text-muted)" strokeWidth="2" />
     </svg>
+  );
+}
+
+function DesignImage({ src, title }: { src: string; title: string }) {
+  const [broken, setBroken] = useState(false);
+  if (broken) return <ImagePlaceholder label={title} />;
+  return (
+    <img
+      src={src}
+      alt={title}
+      onError={() => setBroken(true)}
+      style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: '16 / 10', objectFit: 'contain' }}
+    />
   );
 }
 
@@ -142,7 +155,7 @@ export default function DesignPage() {
   const [attempt, setAttempt] = useState(0);
   const [mine, setMine] = useState<number | null>(null);
   const [pending, setPending] = useState(false);
-  const [message, setMessage] = useState<{ kind: 'done' | 'error'; text: string } | null>(null);
+  const [message, setMessage] = useState<{ kind: 'done' | 'error' | 'signIn'; text: string } | null>(null);
   const [copied, setCopied] = useState(false);
   const copyTimer = useRef<number | undefined>(undefined);
 
@@ -154,7 +167,7 @@ export default function DesignPage() {
     (async () => {
       const [d, f] = await Promise.all([
         supabase.from('public_designs').select(designColumns).eq('id', id).maybeSingle(),
-        supabase.from('design_files').select(fileColumns).eq('design_id', id),
+        supabase.from('design_files').select(fileColumns).eq('design_id', id).eq('shared', true),
       ]);
       if (ignore) return;
       if (d.error?.code === '22P02') return setLoad({ state: 'notFound' });
@@ -212,6 +225,10 @@ export default function DesignPage() {
     setMessage(null);
     try {
       const { data, error } = await supabase.rpc('replicate_design', { p_design: design.id });
+      if (error?.code === '42501') {
+        setMessage({ kind: 'signIn', text: t(lang, 'public.replicate.signIn') });
+        return;
+      }
       if (error) {
         setMessage({ kind: 'error', text: t(lang, 'public.replicate.error') });
         return;
@@ -264,7 +281,8 @@ export default function DesignPage() {
             )}
           </div>
           <div role="status">
-            {message && (
+            {message?.kind === 'signIn' && <a className="btn small" href={nextPath}>{message.text}</a>}
+            {message && message.kind !== 'signIn' && (
               <span className={message.kind === 'done' ? 'badge pass' : 'badge fail'}>{message.text}</span>
             )}
           </div>
@@ -273,7 +291,7 @@ export default function DesignPage() {
 
         <div className="card">
           {image ? (
-            <img src={image} alt={design.title} style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: '16 / 10', objectFit: 'contain' }} />
+            <DesignImage src={image} title={design.title} />
           ) : (
             <div className="stack">
               <ImagePlaceholder />
