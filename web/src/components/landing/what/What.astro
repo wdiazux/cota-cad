@@ -107,7 +107,7 @@ const platforms = ['windows', 'mac', 'linux'] as const;
     color: var(--accent-text); font-family: var(--font-mono); font-size: 0.85rem; text-align: center; overflow-wrap: anywhere;
   }
   .engine-box span { color: var(--text); }
-  .what-row { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--s4); }
+  .what-row { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: var(--s4); }
   .mini-title { display: flex; align-items: center; gap: var(--s2); margin: 0 0 var(--s3); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
   .free p:last-child { margin: 0; }
   .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s2); }
@@ -116,6 +116,7 @@ const platforms = ['windows', 'mac', 'linux'] as const;
     border: 1px solid var(--line-strong); border-radius: 999px; background: var(--bg-3); color: var(--text); font-size: 0.92rem;
   }
   .chip svg { color: var(--accent-text); }
+  .chip { white-space: nowrap; }
   .make-line {
     display: flex; align-items: center; gap: var(--s3); margin: 0; padding: var(--s3) var(--s4);
     border-left: 2px solid var(--cta); color: var(--text);
