@@ -1,0 +1,10 @@
+---
+import { t, type Lang } from '../../../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<section id="reverse" class="section">
+  <div class="wrap">
+    <h2>{t(lang, 'landing.reverse.title')}</h2>
+  </div>
+</section>

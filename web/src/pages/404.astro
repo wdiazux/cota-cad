@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { t, defaultLang } from '../i18n';
+const lang = defaultLang;
+---
+<Base title={`${t(lang, 'common.notFound.title')} | ${t(lang, 'common.brand')}`} lang={lang} noindex>
+  <SiteHeader lang={lang} />
+  <main id="main" class="app-main wrap stack">
+    <h1>{t(lang, 'common.notFound.title')}</h1>
+    <p>{t(lang, 'common.notFound.body')}</p>
+    <a class="btn" href="/">{t(lang, 'common.notFound.home')}</a>
+  </main>
+</Base>

@@ -1,0 +1,68 @@
+@import '@astryxdesign/core/reset.css';
+@import '@astryxdesign/core/astryx.css';
+@import '@astryxdesign/theme-neutral/theme.css';
+
+:root [data-astryx-theme] {
+  --font-family-body: var(--font-body);
+  --font-family-heading: var(--font-heading);
+  --font-family-code: var(--font-mono);
+
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-muted: var(--accent-tint);
+  --color-text-accent: var(--accent-text);
+  --color-icon-accent: var(--accent-text);
+
+  --color-background-body: var(--bg);
+  --color-background-surface: var(--bg-2);
+  --color-background-card: var(--bg-2);
+  --color-background-popover: var(--bg-3);
+  --color-background-muted: var(--bg-3);
+  --color-background-inverted: var(--text);
+  --color-skeleton: var(--bg-3);
+  --color-track: var(--line-strong);
+
+  --color-border: var(--line);
+  --color-border-emphasized: var(--line-strong);
+  --color-border-control: var(--line-strong);
+
+  --color-text-primary: var(--text);
+  --color-text-secondary: var(--text-muted);
+  --color-icon-primary: var(--text);
+  --color-icon-secondary: var(--text-muted);
+
+  --color-success: var(--pass);
+  --color-success-muted: var(--pass-tint);
+  --color-on-success: var(--bg);
+  --color-text-success: var(--pass);
+  --color-icon-success: var(--pass);
+  --color-border-success: var(--pass);
+
+  --color-warning: var(--warn);
+  --color-warning-muted: var(--warn-tint);
+  --color-on-warning: var(--bg);
+  --color-text-warning: var(--warn);
+  --color-icon-warning: var(--warn);
+  --color-border-warning: var(--warn);
+
+  --color-error: var(--fail);
+  --color-error-muted: var(--fail-tint);
+  --color-on-error: var(--bg);
+  --color-text-error: var(--fail);
+  --color-icon-error: var(--fail);
+  --color-border-error: var(--fail);
+
+  --color-info: var(--accent);
+  --color-info-muted: var(--accent-tint);
+  --color-on-info: var(--on-accent);
+  --color-text-info: var(--accent-text);
+  --color-icon-info: var(--accent-text);
+  --color-border-info: var(--accent);
+
+  --radius-element: var(--radius-control);
+  --radius-container: var(--radius-panel);
+
+  --focus-outline-color: var(--accent);
+  --shadow-med: var(--shadow);
+  --shadow-high: var(--shadow);
+}
