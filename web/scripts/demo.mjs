@@ -2,11 +2,10 @@ import { chromium } from 'playwright';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const STEP_TIMEOUT = 15_000;
 const SAVE_TIMEOUT = 20_000;
-const PNG_BASE64 =
-  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
 
 const missing = ['DEMO_SITE', 'DEMO_SESSION'].filter((name) => !process.env[name]);
 if (missing.length) {
@@ -26,9 +25,8 @@ if (!storageKey) {
 
 const stamp = new Date().toISOString();
 const title = `Demo bracket ${stamp}`;
-const imagePath = join(tmpdir(), 'demo-concept.png');
+const imagePath = fileURLToPath(new URL('../public/media/examples/bracket.webp', import.meta.url));
 const skillPath = join(tmpdir(), 'demo-skill.md');
-writeFileSync(imagePath, Buffer.from(PNG_BASE64, 'base64'));
 writeFileSync(skillPath, '# Demo skill\n\n- Keep wall thickness at 3 mm.\n- Leave 0.2 mm clearance on every joint.\n');
 
 const consoleErrors = [];
@@ -186,6 +184,16 @@ await step('seen in My designs', async () => {
   await card.waitFor();
   const shownId = await card.getAttribute('data-design-id');
   if (shownId !== designId) throw new Error(`card id ${shownId} differs from saved id ${designId}`);
+});
+
+await step('demo design deleted', async () => {
+  await page.goto(`${site}/app/d/${designId}/edit`);
+  await page.locator('[data-demo="delete-design"]').first().click();
+  await page.locator('[data-demo="confirm-delete"]').first().click();
+  await page.waitForURL((url) => /\/app\/?$/.test(url.pathname));
+  await page.locator('[data-demo="new-design"]').first().waitFor();
+  const left = page.locator(`[data-demo="design-card"][data-design-id="${designId}"]`);
+  if (await left.count()) throw new Error(`design ${designId} still listed after delete`);
 });
 
 await browser.close();
