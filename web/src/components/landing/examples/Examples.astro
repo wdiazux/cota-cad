@@ -2,9 +2,88 @@
 import { t, type Lang } from '../../../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
+const designs = [
+  { slug: 'phone-stand', key: 'phoneStand' },
+  { slug: 'gear', key: 'gear' },
+  { slug: 'hinge', key: 'hinge' },
+  { slug: 'enclosure', key: 'enclosure' },
+  { slug: 'bracket', key: 'bracket' },
+  { slug: 'scan-repair', key: 'scanRepair' },
+] as const;
 ---
 <section id="examples" class="section">
-  <div class="wrap">
-    <h2>{t(lang, 'landing.examples.title')}</h2>
+  <div class="wrap stack" style="--gap: var(--s7)">
+    <div class="row between head" data-reveal>
+      <div class="stack" style="--gap: var(--s3)">
+        <span class="eyebrow">{t(lang, 'landing.examples.eyebrow')}</span>
+        <h2>{t(lang, 'landing.examples.title')}</h2>
+        <p class="lede">{t(lang, 'landing.examples.body')}</p>
+      </div>
+      <a class="all" href="/app/explore">
+        {t(lang, 'landing.examples.all')}
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+      </a>
+    </div>
+    <ul class="grid" role="list">
+      {designs.map((d) => {
+        const name = t(lang, `landing.examples.${d.key}`);
+        return (
+          <li data-reveal>
+            <a class="design" href="/app/explore">
+              <span class="frame grid-bg">
+                <img class="cover" src={`/media/examples/${d.slug}.webp`} alt={name} width="1200" height="750" loading="lazy" decoding="async" />
+              </span>
+              <h3>{name}</h3>
+              <span class="open mono">
+                {t(lang, 'landing.examples.open')}
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+              </span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
   </div>
 </section>
+
+<style>
+  .head { align-items: flex-end; }
+  .all {
+    display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px;
+    color: var(--accent-text); font-weight: 500; text-underline-offset: 4px; white-space: nowrap;
+  }
+  .all:hover { text-decoration: underline; }
+  .grid {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5);
+  }
+  .design {
+    display: flex; flex-direction: column; gap: var(--s3); height: 100%;
+    padding: var(--s3); color: inherit; text-decoration: none;
+    background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius-panel);
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .design:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+  .design:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-color: var(--line-strong); }
+  .frame {
+    display: block; overflow: hidden; background-color: var(--bg-3);
+    border: 1px solid var(--line); border-radius: var(--radius-panel);
+  }
+  .frame .cover { border: 0; border-radius: 0; background: transparent; color: var(--text-muted); font-size: 0.8rem; }
+  .design h3 { padding-inline: var(--s2); }
+  .open {
+    display: inline-flex; align-items: center; gap: var(--s2);
+    padding: 0 var(--s2) var(--s2); margin-top: auto;
+    font-size: 0.8rem; color: var(--text-muted);
+  }
+  .design:hover .open { color: var(--text); }
+  @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 820px) {
+    .head { align-items: flex-start; }
+  }
+  @media (max-width: 560px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (prefers-reduced-motion: reduce) {
+    .design { transition: none; }
+    .design:hover { transform: none; }
+  }
+</style>

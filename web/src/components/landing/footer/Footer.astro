@@ -1,11 +1,53 @@
 ---
+import BrandMark from '../../BrandMark.astro';
 import { t, type Lang } from '../../../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 ---
-<footer class="section">
-  <div class="wrap row between">
-    <p class="mono">{t(lang, 'common.brand')}</p>
-    <p>{t(lang, 'landing.footer.tagline')}</p>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <div class="footer-brand">
+      <BrandMark size={28} />
+      <p class="footer-text">
+        <strong>{t(lang, 'common.brand')}</strong>
+        <span>{t(lang, 'landing.footer.tagline')}</span>
+      </p>
+    </div>
+    <nav class="footer-links" aria-label={t(lang, 'common.brand')}>
+      <a href="/app/explore">{t(lang, 'landing.footer.explore')}</a>
+      <a href="/app/login">{t(lang, 'landing.footer.signin')}</a>
+    </nav>
+    <p class="badge soon">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" />
+      </svg>
+      <span>{t(lang, 'landing.footer.status')}</span>
+    </p>
   </div>
 </footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--line-strong);
+    background: var(--bg-2);
+    padding-block: var(--s6, 32px);
+  }
+  .footer-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s5, 20px) var(--s6, 32px);
+  }
+  .footer-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .footer-text { display: flex; flex-direction: column; margin: 0; color: var(--text-muted); font-size: 0.9rem; }
+  .footer-text strong { color: var(--text); font-family: var(--font-heading); font-size: 1rem; }
+  .footer-links { display: flex; flex-wrap: wrap; gap: var(--s5, 20px); }
+  .footer-links a { color: var(--text); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; border-bottom: 1px solid transparent; }
+  .footer-links a:hover { color: var(--accent-text); }
+  .footer-row .badge { margin: 0; }
+  @media (max-width: 820px) {
+    .footer-row { flex-direction: column; align-items: flex-start; }
+  }
+</style>
