@@ -11,7 +11,7 @@ const { lang } = Astro.props;
     </a>
     <nav>
       <a class="btn ghost small" href="/app/explore">{t(lang, 'landing.nav.explore')}</a>
-      <a class="btn ghost small" href="/app/login">{t(lang, 'landing.nav.signin')}</a>
+      <a class="btn ghost small hide-xs" href="/app/login">{t(lang, 'landing.nav.signin')}</a>
       <a class="btn ghost small" href={lang === 'es' ? '/' : '/es/'} hreflang={lang === 'es' ? 'en' : 'es'} aria-label={t(lang, 'common.lang.switch')}>{t(lang, 'common.lang.other')}</a>
       <button class="btn ghost small" type="button" data-theme-toggle aria-label={t(lang, 'common.theme.toggle')}>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
