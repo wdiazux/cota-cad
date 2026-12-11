@@ -11,42 +11,92 @@ const hash = (n: number) => {
   const v = Math.sin(n * 127.1 + 311.7) * 43758.5453;
   return v - Math.floor(v);
 };
-const gaps: [number, number][] = [[0.18, 0.27], [0.52, 0.6], [0.83, 0.9]];
-const points: { x: number; y: number; r: number }[] = [];
+
+const distToSeg = (px: number, py: number, a: [number, number], b: [number, number]) => {
+  const dx = b[0] - a[0];
+  const dy = b[1] - a[1];
+  const f = Math.max(0, Math.min(1, ((px - a[0]) * dx + (py - a[1]) * dy) / (dx * dx + dy * dy)));
+  return Math.hypot(px - (a[0] + dx * f), py - (a[1] + dy * f));
+};
+const insideOutline = (px: number, py: number) => {
+  let inside = false;
+  outline.forEach((a, k) => {
+    const b = outline[(k + 1) % outline.length];
+    if (a[1] > py !== b[1] > py && px < a[0] + ((py - a[1]) / (b[1] - a[1])) * (b[0] - a[0])) inside = !inside;
+  });
+  return inside;
+};
+
+type Pt = { x: number; y: number; r: number };
+const gaps: [number, number][] = [[0.18, 0.24], [0.53, 0.575], [0.85, 0.89]];
+const gapBox = gaps.map(() => ({ x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity }));
+const cloud: Pt[] = [];
 let i = 0;
 outline.forEach((a, k) => {
   const b = outline[(k + 1) % outline.length];
   const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
-  const n = Math.round(len / 8);
+  const n = Math.round(len / 4.5);
   for (let s = 0; s < n; s++) {
     const f = s / n;
     const global = (k + f) / outline.length;
     i++;
-    if (gaps.some(([g0, g1]) => global > g0 && global < g1)) continue;
-    const j = 3.2;
-    points.push({
-      x: a[0] + (b[0] - a[0]) * f + (hash(i) - 0.5) * j * 2,
-      y: a[1] + (b[1] - a[1]) * f + (hash(i + 400) - 0.5) * j * 2,
-      r: 1.3 + hash(i + 800) * 0.9,
-    });
+    const nx = a[0] + (b[0] - a[0]) * f;
+    const ny = a[1] + (b[1] - a[1]) * f;
+    const g = gaps.findIndex(([g0, g1]) => global > g0 && global < g1);
+    if (g >= 0) {
+      const box = gapBox[g];
+      box.x0 = Math.min(box.x0, nx); box.x1 = Math.max(box.x1, nx);
+      box.y0 = Math.min(box.y0, ny); box.y1 = Math.max(box.y1, ny);
+      continue;
+    }
+    const j = 2.4;
+    cloud.push({ x: nx + (hash(i) - 0.5) * j * 2, y: ny + (hash(i + 400) - 0.5) * j * 2, r: 1.1 + hash(i + 800) * 0.8 });
   }
 });
 holes.forEach((h, k) => {
-  const n = 9;
+  const n = 18;
   for (let s = 0; s < n; s++) {
     i++;
-    if (s % 3 === k % 3) continue;
+    if (k === 1 ? s < 7 || s % 6 === 0 : s % 7 === k) continue;
     const ang = (s / n) * Math.PI * 2;
-    points.push({ x: h.x + Math.cos(ang) * (h.r + (hash(i) - 0.5) * 4), y: h.y + Math.sin(ang) * (h.r + (hash(i + 90) - 0.5) * 4), r: 1.4 });
+    cloud.push({ x: h.x + Math.cos(ang) * (h.r + (hash(i) - 0.5) * 3), y: h.y + Math.sin(ang) * (h.r + (hash(i + 90) - 0.5) * 3), r: 1.2 });
   }
 });
-for (let s = 0; s < 22; s++) {
+const noise: Pt[] = [];
+for (let s = 0; noise.length < 26 && s < 400; s++) {
   i++;
-  points.push({ x: 20 + hash(i + 1300) * 280, y: 25 + hash(i + 1700) * 170, r: 0.9 + hash(i + 2100) * 0.8 });
+  const x = 10 + hash(i + 1300) * 300;
+  const y = 20 + hash(i + 1700) * 185;
+  const near = Math.min(...outline.map((a, k) => distToSeg(x, y, a, outline[(k + 1) % outline.length])));
+  if (insideOutline(x, y) || near < 9) continue;
+  noise.push({ x, y, r: 0.8 + hash(i + 2100) * 0.8 });
 }
+const problems = [
+  ...gapBox.map((b) => ({ x: (b.x0 + b.x1) / 2, y: (b.y0 + b.y1) / 2, r: Math.hypot(b.x1 - b.x0, b.y1 - b.y0) / 2 + 9 })),
+  { x: holes[1].x, y: holes[1].y, r: holes[1].r + 8 },
+];
+const dot = (p: Pt) => ({ cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: p.r.toFixed(1) });
 
+const D: [number, number] = [9, -7];
 const solid = `M${outline.map((p) => p.join(' ')).join(' L')} Z`;
 const holePath = holes.map((h) => `M${h.x - h.r} ${h.y} a${h.r} ${h.r} 0 1 0 ${h.r * 2} 0 a${h.r} ${h.r} 0 1 0 ${-h.r * 2} 0`).join(' ');
+const sides = [0, 1, 3]
+  .map((k) => {
+    const a = outline[k];
+    const b = outline[(k + 1) % outline.length];
+    return `M${a[0]} ${a[1]} L${b[0]} ${b[1]} L${b[0] + D[0]} ${b[1] + D[1]} L${a[0] + D[0]} ${a[1] + D[1]} Z`;
+  })
+  .join(' ');
+const arrow = (x: number, y: number, dx: number, dy: number) => {
+  const bx = x - dx * 6;
+  const by = y - dy * 6;
+  return `M${x} ${y} L${bx - dy * 2.6} ${by + dx * 2.6} L${bx + dy * 2.6} ${by - dx * 2.6} Z`;
+};
+const arrows = [
+  arrow(40, 24, -1, 0), arrow(280, 24, 1, 0),
+  arrow(16, 50, 0, -1), arrow(16, 190, 0, 1),
+  arrow(40, 206, -1, 0), arrow(100, 206, 1, 0),
+].join(' ');
 const alt = t(lang, 'landing.reverse.drawingAlt');
 ---
 <section id="reverse" class="section reverse">
@@ -60,8 +110,14 @@ const alt = t(lang, 'landing.reverse.drawingAlt');
     <div class="panel grid-bg compare" role="img" aria-label={alt}>
       <figure class="half" data-reveal aria-hidden="true">
         <svg viewBox="0 0 320 220" class="drawing">
-          <g fill="var(--text-muted)" opacity="0.85">
-            {points.map((p) => <circle cx={p.x.toFixed(1)} cy={p.y.toFixed(1)} r={p.r.toFixed(1)} />)}
+          <g fill="var(--text-muted)" opacity="0.9">
+            {cloud.map((p) => <circle {...dot(p)} />)}
+          </g>
+          <g fill="var(--text-muted)" opacity="0.5">
+            {noise.map((p) => <circle {...dot(p)} />)}
+          </g>
+          <g fill="none" stroke="var(--cta)" stroke-width="1.75" stroke-linecap="round" stroke-dasharray="3 4.5">
+            {problems.map((p) => <circle cx={p.x.toFixed(1)} cy={p.y.toFixed(1)} r={p.r.toFixed(1)} />)}
           </g>
         </svg>
         <figcaption class="cap">
@@ -76,14 +132,32 @@ const alt = t(lang, 'landing.reverse.drawingAlt');
 
       <figure class="half" data-reveal aria-hidden="true">
         <svg viewBox="0 0 320 220" class="drawing">
+          <g fill="var(--text-muted)" opacity="0.28">
+            {cloud.map((p) => <circle {...dot(p)} />)}
+          </g>
+          <path d={sides} fill="var(--bg)" />
+          <path d={sides} fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.25" stroke-linejoin="round" opacity="0.8" />
+          <path d={`${solid} ${holePath}`} fill="var(--bg-2)" fill-rule="evenodd" />
+          <defs>
+            {holes.map((h, k) => <clipPath id={`rv-hole-${k}`}><circle cx={h.x} cy={h.y} r={h.r} /></clipPath>)}
+          </defs>
+          {holes.map((h, k) => (
+            <g clip-path={`url(#rv-hole-${k})`}>
+              <circle cx={h.x} cy={h.y} r={h.r} fill="var(--bg)" />
+              <circle cx={h.x + D[0]} cy={h.y + D[1]} r={h.r} fill="var(--bg-3)" />
+            </g>
+          ))}
           <path d={`${solid} ${holePath}`} fill="var(--accent-tint)" fill-rule="evenodd" stroke="var(--accent)" stroke-width="1.75" stroke-linejoin="round" />
-          <path d="M100 100V190M100 100H280" stroke="var(--accent)" stroke-width="1" opacity="0.45" fill="none" />
-          <g stroke="var(--cta)" stroke-width="1.5" fill="none" stroke-linecap="round">
-            <path d="M40 28H280M40 22V34M280 22V34" />
+          <g stroke="var(--cta)" stroke-width="1.25" stroke-linecap="round" stroke-dasharray="5 2 1 2" fill="none">
+            {holes.map((h) => <path d={`M${h.x - h.r - 6} ${h.y}H${h.x + h.r + 6}M${h.x} ${h.y - h.r - 6}V${h.y + h.r + 6}`} />)}
           </g>
-          <g stroke="var(--cta)" stroke-width="1.5" fill="none" stroke-linecap="round">
-            <path d="M18 50V190M12 50H24M12 190H24" />
+          <g stroke="var(--cta)" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.7">
+            <path d="M40 46V18M280 46V18M36 50H8M36 190H8M40 194V212M100 194V212" />
           </g>
+          <g stroke="var(--cta)" stroke-width="1.5" stroke-linecap="round" fill="none">
+            <path d="M40 24H280M16 50V190M40 206H100" />
+          </g>
+          <path d={arrows} fill="var(--cta)" />
         </svg>
         <figcaption class="cap">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
