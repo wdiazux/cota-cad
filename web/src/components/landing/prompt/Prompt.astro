@@ -21,8 +21,18 @@ const backSlope = pts([[0, 10, 64], [80, 10, 64], [80, 38, 8], [0, 38, 8]]);
 const backEnd = pts([[80, 0, 8], [80, 0, 64], [80, 10, 64], [80, 38, 8]]);
 const slot = pts([[34, 38, 8], [46, 38, 8], [46, 29.6, 24.8], [34, 29.6, 24.8]]);
 
+const hole = pts([[33, 44, 8], [47, 44, 8], [47, 50, 8], [33, 50, 8]]);
+const holeWallX = pts([[33, 44, 8], [33, 50, 8], [33, 50, 3], [33, 44, 3]]);
+const holeWallY = pts([[33, 44, 8], [47, 44, 8], [47, 44, 3], [33, 44, 3]]);
+
 const [dx1, dy1] = pt([0, 70, 0]);
 const [dx2, dy2] = pt([80, 70, 0]);
+const [hx1, hy1] = pt([96, 0, 0]);
+const [hx2, hy2] = pt([96, 0, 64]);
+const [fx1, fy1] = pt([83, 0, 0]);
+const [gx1, gy1] = pt([99, 0, 0]);
+const [fx2, fy2] = pt([83, 0, 64]);
+const [gx2, gy2] = pt([99, 0, 64]);
 const [ex1, ey1] = pt([0, 56, 0]);
 const [ex2, ey2] = pt([80, 56, 0]);
 
@@ -57,30 +67,62 @@ const agents = ['claude-code', 'codex', 'pi', 'cursor'];
           <div class="art grid-bg" aria-hidden="true">
             {i === 0 && (
               <div class="box">
-                <span class="mono gt">&gt;</span>
-                <p class="mono">{t(lang, 'landing.prompt.step1Example')}<span class="caret"></span></p>
+                <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+                <div class="entry">
+                  <svg class="gt" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l6 6-6 6" /></svg>
+                  <p class="mono">{t(lang, 'landing.prompt.step1Example')}<span class="caret"></span></p>
+                </div>
+                <div class="foot">
+                  <span class="send">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+                  </span>
+                </div>
               </div>
             )}
             {i === 1 && (
-              <div class="lanes">
-                {lanes.map((l) => (
-                  <div class="lane">
-                    <span class="mono name">{l.name}</span>
-                    <span class="track"><span class="fill" style={`width:${l.w}%`}></span></span>
-                  </div>
+              <div class="net">
+                {lanes.map((l, n) => (
+                  <>
+                    <div class="lane">
+                      <div class="lh">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M8 10l3 2.5L8 15M13 15.5h3" /></svg>
+                        <span class="mono name">{l.name}</span>
+                        <span class="st"></span>
+                      </div>
+                      <span class="track"><span class="fill" style={`width:${l.w}%`}></span></span>
+                    </div>
+                    <span class={`stub ${n === 0 ? 'first' : n === lanes.length - 1 ? 'last' : 'mid'}`}></span>
+                  </>
                 ))}
+                <span class="model">
+                  <span class="node">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 4.3v8.6L12 20.2l-7.5-4.3V7.3z" /><circle cx="12" cy="11.8" r="2" /></svg>
+                  </span>
+                </span>
               </div>
             )}
             {i === 2 && (
               <svg viewBox="0 0 200 170" width="200" height="170" fill="none" stroke-linejoin="round" stroke-linecap="round">
+                <defs>
+                  <pattern id="stand-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                    <rect width="5" height="5" fill="var(--bg-3)" />
+                    <line x1="0" y1="0" x2="0" y2="5" stroke="var(--accent)" stroke-width="1" stroke-opacity="0.55" />
+                  </pattern>
+                  <clipPath id="stand-hole"><polygon points={hole} /></clipPath>
+                </defs>
                 <g stroke="var(--accent)" stroke-width="1.75" vector-effect="non-scaling-stroke">
                   <polygon points={slabTop} fill="var(--accent-tint)" vector-effect="non-scaling-stroke" />
-                  <polygon points={slabRight} vector-effect="non-scaling-stroke" />
-                  <polygon points={slabFront} vector-effect="non-scaling-stroke" />
-                  <polygon points={backEnd} vector-effect="non-scaling-stroke" />
-                  <polygon points={backSlope} vector-effect="non-scaling-stroke" />
+                  <polygon points={slabRight} fill="url(#stand-hatch)" vector-effect="non-scaling-stroke" />
+                  <polygon points={slabFront} fill="var(--bg-2)" vector-effect="non-scaling-stroke" />
+                  <polygon points={backEnd} fill="url(#stand-hatch)" vector-effect="non-scaling-stroke" />
+                  <polygon points={backSlope} fill="var(--bg-2)" vector-effect="non-scaling-stroke" />
                   <polygon points={backTop} fill="var(--accent-tint)" vector-effect="non-scaling-stroke" />
                   <polygon points={slot} fill="var(--bg-3)" vector-effect="non-scaling-stroke" />
+                  <polygon points={hole} fill="var(--bg)" vector-effect="non-scaling-stroke" />
+                  <g clip-path="url(#stand-hole)" stroke-width="1">
+                    <polygon points={holeWallX} fill="var(--bg-3)" vector-effect="non-scaling-stroke" />
+                    <polygon points={holeWallY} fill="var(--bg-2)" vector-effect="non-scaling-stroke" />
+                  </g>
                 </g>
                 <g stroke="var(--cta)" stroke-width="1.75" vector-effect="non-scaling-stroke">
                   <line x1={ex1} y1={ey1 + 4} x2={dx1} y2={dy1 + 4} vector-effect="non-scaling-stroke" />
@@ -88,6 +130,11 @@ const agents = ['claude-code', 'codex', 'pi', 'cursor'];
                   <line x1={dx1} y1={dy1} x2={dx2} y2={dy2} vector-effect="non-scaling-stroke" />
                   <line x1={dx1 + 4} y1={dy1 - 4.6} x2={dx1 - 4} y2={dy1 + 4.6} vector-effect="non-scaling-stroke" />
                   <line x1={dx2 + 4} y1={dy2 - 4.6} x2={dx2 - 4} y2={dy2 + 4.6} vector-effect="non-scaling-stroke" />
+                  <line x1={fx1} y1={fy1} x2={gx1} y2={gy1} vector-effect="non-scaling-stroke" />
+                  <line x1={fx2} y1={fy2} x2={gx2} y2={gy2} vector-effect="non-scaling-stroke" />
+                  <line x1={hx1} y1={hy1} x2={hx2} y2={hy2} vector-effect="non-scaling-stroke" />
+                  <line x1={hx1 + 4} y1={hy1 - 4.6} x2={hx1 - 4} y2={hy1 + 4.6} vector-effect="non-scaling-stroke" />
+                  <line x1={hx2 + 4} y1={hy2 - 4.6} x2={hx2 - 4} y2={hy2 + 4.6} vector-effect="non-scaling-stroke" />
                 </g>
               </svg>
             )}
@@ -138,27 +185,53 @@ const agents = ['claude-code', 'codex', 'pi', 'cursor'];
     border: 1px solid var(--line); border-radius: var(--radius-control);
     overflow: hidden;
   }
-  .art svg { width: 100%; max-width: 220px; height: auto; }
+  .art > svg { width: 100%; max-width: 220px; height: auto; }
 
   .box {
-    display: flex; gap: var(--s2); align-items: flex-start;
-    width: 100%; padding: var(--s3) var(--s4);
+    display: flex; flex-direction: column;
+    width: 100%; overflow: hidden;
     background: var(--bg-3); border: 1px solid var(--line-strong); border-radius: var(--radius-control);
     font-size: 0.9rem; line-height: 1.5;
   }
-  .box p { margin: 0; min-width: 0; overflow-wrap: anywhere; }
-  .gt { color: var(--cta); }
+  .bar { display: flex; gap: 6px; padding: var(--s2) var(--s3); background: var(--bg-2); border-bottom: 1px solid var(--line); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line-strong); }
+  .entry { display: flex; gap: var(--s2); align-items: flex-start; padding: var(--s3) var(--s4) var(--s2); }
+  .entry p { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+  .gt { flex: none; margin-top: 3px; color: var(--cta); }
   .caret { display: inline-block; width: 2px; height: 1.1em; margin-left: 2px; vertical-align: text-bottom; background: var(--accent); }
+  .foot { display: flex; justify-content: flex-end; padding: 0 var(--s3) var(--s3); }
+  .send {
+    display: grid; place-items: center; width: 30px; height: 30px;
+    background: var(--cta); color: var(--on-cta); border-radius: 50%;
+  }
 
-  .lanes { display: flex; flex-direction: column; gap: var(--s2); width: 100%; }
+  .net {
+    display: grid; grid-template-columns: minmax(0, 1fr) 18px 40px;
+    row-gap: var(--s2); align-items: stretch; width: 100%;
+  }
   .lane {
-    display: flex; align-items: center; gap: var(--s3);
+    display: flex; flex-direction: column; gap: var(--s2); min-width: 0;
     padding: var(--s2) var(--s3);
     background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius-control);
   }
-  .name { flex: 0 0 6.2rem; font-size: 0.78rem; color: var(--text-muted); }
-  .track { flex: 1; height: 6px; border-radius: 999px; background: var(--bg-3); border: 1px solid var(--line); overflow: hidden; }
+  .lh { display: flex; align-items: center; gap: var(--s2); color: var(--text-muted); }
+  .lh svg { flex: none; }
+  .name { flex: 1; min-width: 0; font-size: 0.78rem; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .st { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-tint); }
+  .track { height: 6px; border-radius: 999px; background: var(--bg-3); border: 1px solid var(--line); overflow: hidden; }
   .fill { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+
+  .stub { position: relative; }
+  .stub::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1.75px; margin-top: -1px; background: var(--line-strong); }
+  .stub::after { content: ''; position: absolute; right: 0; width: 1.75px; background: var(--line-strong); top: calc(-1 * var(--s2)); bottom: calc(-1 * var(--s2)); }
+  .stub.first::after { top: 50%; }
+  .stub.last::after { bottom: 50%; }
+  .model { grid-column: 3; grid-row: 1 / span 3; display: flex; align-items: center; }
+  .model::before { content: ''; flex: 1; height: 1.75px; background: var(--line-strong); }
+  .node {
+    display: grid; place-items: center; flex: none; width: 30px; height: 30px;
+    color: var(--accent); background: var(--bg-3); border: 1.75px solid var(--accent); border-radius: var(--radius-control);
+  }
 
   .strip {
     display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4) var(--s6);

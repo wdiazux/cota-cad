@@ -555,7 +555,7 @@ function Editor({ userId, lang, loaded }: { userId: string; lang: Lang; loaded: 
                   label={t(lang, 'app.form.project')}
                   description={t(lang, 'app.form.projectHelp')}
                   value={values.project}
-                  onChange={(v) => set('project', v)}
+                  onChange={(v) => set('project', v.slice(0, 120))}
                   isOptional
                 />
               </div>
@@ -580,7 +580,7 @@ function Editor({ userId, lang, loaded }: { userId: string; lang: Lang; loaded: 
               <TextInput
                 label={t(lang, 'app.form.title')}
                 value={values.title}
-                onChange={(v) => set('title', v)}
+                onChange={(v) => set('title', v.slice(0, 160))}
                 isRequired
                 status={fieldErrors.title ? { type: 'error', message: fieldErrors.title } : undefined}
               />
@@ -588,6 +588,7 @@ function Editor({ userId, lang, loaded }: { userId: string; lang: Lang; loaded: 
 
             <div data-demo="field-summary">
               <TextArea
+                htmlMaxLength={1000}
                 label={t(lang, 'app.form.summary')}
                 description={t(lang, 'app.form.summaryHelp')}
                 value={values.summary}
@@ -623,6 +624,7 @@ function Editor({ userId, lang, loaded }: { userId: string; lang: Lang; loaded: 
 
             <div data-demo="field-prompt">
               <TextArea
+                htmlMaxLength={8000}
                 label={t(lang, 'app.form.prompt')}
                 value={values.prompt}
                 onChange={(v) => set('prompt', v)}
@@ -742,15 +744,16 @@ function Editor({ userId, lang, loaded }: { userId: string; lang: Lang; loaded: 
             </p>
           )}
 
-          <Button
+          <button
             data-demo="save-design"
             type="submit"
-            variant="primary"
-            size="lg"
-            width="100%"
-            label={t(lang, saving ? 'app.form.saving' : 'app.form.save')}
-            isLoading={saving}
-          />
+            className="btn primary"
+            style={{ width: '100%', minHeight: 48 }}
+            aria-busy={saving}
+            disabled={saving}
+          >
+            {t(lang, saving ? 'app.form.saving' : 'app.form.save')}
+          </button>
         </div>
       </div>
 
