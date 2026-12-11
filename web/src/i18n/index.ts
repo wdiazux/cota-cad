@@ -13,7 +13,7 @@ export type Key = keyof (typeof common.en & typeof landing.en & typeof app.en & 
 export function t(lang: Lang, key: Key, vars?: Record<string, string | number>): string {
   let text = '';
   for (const d of all) {
-    const found = (d[lang] as Record<string, string>)[key];
+    const found = (d[lang] as Record<string, string> | undefined)?.[key] ?? (d.en as Record<string, string>)[key];
     if (found !== undefined) { text = found; break; }
   }
   if (!vars) return text;
