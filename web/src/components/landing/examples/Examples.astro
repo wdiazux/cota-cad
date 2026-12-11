@@ -31,7 +31,7 @@ const designs = [
           <li data-reveal>
             <a class="design" href="/app/explore">
               <span class="frame grid-bg">
-                <img class="cover" src={`/media/examples/${d.slug}.webp`} alt={name} width="1200" height="750" loading="lazy" decoding="async" />
+                <img class="cover" src={`/media/examples/${d.slug}.webp`} alt={name} width="800" height="600" loading="lazy" decoding="async" />
               </span>
               <h3>{name}</h3>
               <span class="open mono">
@@ -69,7 +69,7 @@ const designs = [
     display: block; overflow: hidden; background-color: var(--bg-3);
     border: 1px solid var(--line); border-radius: var(--radius-panel);
   }
-  .frame .cover { border: 0; border-radius: 0; background: transparent; color: var(--text-muted); font-size: 0.8rem; }
+  .frame .cover { aspect-ratio: 4 / 3; width: 100%; height: auto; object-fit: cover; border: 0; border-radius: 0; background: transparent; color: var(--text-muted); font-size: 0.8rem; }
   .design h3 { padding-inline: var(--s2); }
   .open {
     display: inline-flex; align-items: center; gap: var(--s2);
