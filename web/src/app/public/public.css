@@ -1,0 +1,11 @@
+.design-card { transition: border-color 0.2s, transform 0.2s; }
+.design-card img { transition: transform 0.4s ease-out; }
+.design-card:hover, .design-card:focus-visible { border-color: var(--accent); }
+.design-card:hover img, .design-card:focus-visible img { transform: scale(1.03); }
+.design-card .design-card-frame { overflow: hidden; border-radius: var(--radius-panel); }
+.design-card:hover h2 { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) {
+  .design-card, .design-card img { transition: none; }
+  .design-card:hover img, .design-card:focus-visible img { transform: none; }
+}
+.design-card h2 { flex: 1; }

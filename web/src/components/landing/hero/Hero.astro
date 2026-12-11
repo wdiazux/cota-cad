@@ -32,7 +32,6 @@ const { lang } = Astro.props;
     </div>
     <div class="hero-visual" data-scene-slot role="img" aria-label={t(lang, 'landing.hero.sceneAlt')}>
       <HeroScene />
-      <div class="dim hero-dim" aria-hidden="true"></div>
     </div>
   </div>
 </section>
@@ -54,16 +53,6 @@ const { lang } = Astro.props;
     aspect-ratio: 1 / 1;
     min-height: 0;
     justify-self: stretch;
-  }
-  .hero-dim {
-    position: absolute;
-    left: 20px;
-    right: 20px;
-    bottom: 18px;
-    margin: 0;
-    z-index: 2;
-    pointer-events: none;
-    opacity: 0.8;
   }
   @media (min-width: 821px) {
     .hero { min-height: calc(100svh - 64px); display: grid; align-items: center; }
