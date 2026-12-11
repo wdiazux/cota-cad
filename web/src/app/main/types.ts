@@ -41,3 +41,9 @@ export interface DesignFileRow {
   shared: boolean;
   content: string | null;
 }
+
+export const engineLabels: Record<Engine, string> = {
+  freecad: 'FreeCAD',
+  solidcraft: 'solidcraft',
+  openscad: 'OpenSCAD',
+};
