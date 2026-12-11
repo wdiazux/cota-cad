@@ -23,6 +23,10 @@ const { lang } = Astro.props;
   <Status lang={lang} />
 </main>
 <Footer lang={lang} />
+<style is:global>
+  #prompt, #share { background: color-mix(in srgb, var(--bg-2) 65%, var(--bg)); }
+  #make { border-top: 0; padding-top: 0; }
+</style>
 <script>
   import './motion';
 </script>

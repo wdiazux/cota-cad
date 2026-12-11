@@ -14,8 +14,8 @@ const { lang } = Astro.props;
       </p>
     </div>
     <nav class="footer-links" aria-label={t(lang, 'common.brand')}>
-      <a href="/app/explore">{t(lang, 'landing.footer.explore')}</a>
-      <a href="/app/login">{t(lang, 'landing.footer.signin')}</a>
+      <a data-set-lang={lang} href="/app/explore">{t(lang, 'landing.footer.explore')}</a>
+      <a data-set-lang={lang} href="/app/login">{t(lang, 'landing.footer.signin')}</a>
     </nav>
     <p class="badge soon">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
