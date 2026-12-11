@@ -94,8 +94,7 @@ export const landing = define({
     'landing.status.eyebrow': 'Status',
     'landing.status.title': 'Cota is not released yet.',
     'landing.status.body':
-      'The desktop app is still being built. You can already look at shared designs and sign in with GitHub.',
-    'landing.status.badge': 'Not released yet',
+      'You can already look at shared designs and sign in with GitHub.',
 
     'landing.footer.tagline': 'Free desktop CAD driven by your AI agents.',
     'landing.footer.explore': 'Shared designs',

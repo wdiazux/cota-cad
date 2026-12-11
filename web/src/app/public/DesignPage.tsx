@@ -68,7 +68,7 @@ function DesignImage({ src, title }: { src: string; title: string }) {
       src={src}
       alt={title}
       onError={() => setBroken(true)}
-      style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: '16 / 10', objectFit: 'contain' }}
+      style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: '4 / 3', objectFit: 'cover' }}
     />
   );
 }
@@ -248,14 +248,26 @@ export default function DesignPage() {
     <article className="stack">
       <Link to="/explore" className="mono">← {t(lang, 'public.design.back')}</Link>
 
-      <div className="split">
+      <div className="split" style={{ alignItems: 'start' }}>
+        <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
+          {image ? (
+            <DesignImage src={image} title={design.title} />
+          ) : (
+            <div className="stack" style={{ padding: 'var(--s5)' }}>
+              <ImagePlaceholder />
+              <NotShared text={t(lang, 'public.design.notShared.image')} />
+            </div>
+          )}
+        </div>
+
         <div className="stack">
           <div className="row">
             {design.is_example && <ExampleBadge />}
             <ReplicateCount count={count} />
           </div>
-          <h1 style={{ overflowWrap: 'anywhere' }}>{design.title}</h1>
-          <dl className="stack" style={{ '--gap': 'var(--s3)', margin: 0 } as React.CSSProperties}>
+          <h1 style={{ overflowWrap: 'anywhere', fontSize: 'clamp(2rem, 1.4rem + 2.5vw, 3.2rem)' }}>{design.title}</h1>
+          {design.summary && <p className="lede" style={{ margin: 0 }}>{design.summary}</p>}
+          <dl className="row" style={{ gap: 'var(--s5)', margin: 0, paddingBlock: 'var(--s3)', borderBlock: '1px solid var(--line)' }}>
             <div>
               <dt className="mono" style={{ color: 'var(--text-muted)' }}>{t(lang, 'public.design.author')}</dt>
               <dd style={{ margin: 0 }}>{author}</dd>
@@ -288,28 +300,10 @@ export default function DesignPage() {
           </div>
           {session.user && <p className="mono" style={{ color: 'var(--text-muted)', margin: 0 }}>{t(lang, 'public.replicate.combined')}</p>}
         </div>
-
-        <div className="card">
-          {image ? (
-            <DesignImage src={image} title={design.title} />
-          ) : (
-            <div className="stack">
-              <ImagePlaceholder />
-              <NotShared text={t(lang, 'public.design.notShared.image')} />
-            </div>
-          )}
-        </div>
       </div>
 
-      {design.summary && (
-        <section className="stack" style={{ '--gap': 'var(--s2)' } as React.CSSProperties}>
-          <h2>{t(lang, 'public.design.summary')}</h2>
-          <p style={{ margin: 0 }}>{design.summary}</p>
-        </section>
-      )}
-
       <section className="stack" style={{ '--gap': 'var(--s3)' } as React.CSSProperties}>
-        <h2>{t(lang, 'public.design.prompt')}</h2>
+        <h2 style={{ fontSize: 'clamp(1.3rem, 1.1rem + 1vw, 1.7rem)' }}>{t(lang, 'public.design.prompt')}</h2>
         {design.prompt ? (
           <>
             <pre className="code" style={{ overflow: 'auto', maxHeight: '24rem', margin: 0, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{design.prompt}</pre>
@@ -324,7 +318,7 @@ export default function DesignPage() {
       </section>
 
       <section className="stack" style={{ '--gap': 'var(--s3)' } as React.CSSProperties}>
-        <h2>{t(lang, 'public.design.files')}</h2>
+        <h2 style={{ fontSize: 'clamp(1.3rem, 1.1rem + 1vw, 1.7rem)' }}>{t(lang, 'public.design.files')}</h2>
         {files.length > 0 ? (
           <ul className="stack" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
             {files.map((file) => (
