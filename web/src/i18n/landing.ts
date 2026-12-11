@@ -2,9 +2,9 @@ import { define } from './core';
 
 export const landing = define({
   en: {
-    'landing.meta.title': 'Cota CAD: describe a part, get a 3D model',
+    'landing.meta.title': 'Cota: describe a part, get a 3D model',
     'landing.meta.description':
-      'Cota CAD is a free desktop app for Windows, Mac and Linux that turns a prompt into a 3D design with your own AI agents, repairs 3D scans, optimizes models for 3D printers and CNC machines and lets you share designs. Not released yet.',
+      'Cota is a free desktop app for Windows, Mac and Linux that turns a prompt into a 3D design with your own AI agents, repairs 3D scans, optimizes models for 3D printers and CNC machines and lets you share designs. Not released yet.',
 
     'landing.nav.explore': 'Explore',
     'landing.nav.signin': 'Sign in',
@@ -13,7 +13,7 @@ export const landing = define({
     'landing.hero.title': 'Write a prompt.',
     'landing.hero.titleAccent': 'Get a 3D design.',
     'landing.hero.lede':
-      'Cota CAD is a free desktop app that lets your AI agents build 3D models with open source CAD engines.',
+      'Cota is a free desktop app that lets your AI agents build 3D models with open source CAD engines.',
     'landing.hero.cta.explore': 'Explore shared designs',
     'landing.hero.cta.signin': 'Sign in with GitHub',
     'landing.hero.facts': 'Windows · Mac · Linux · Free software',
@@ -22,7 +22,7 @@ export const landing = define({
     'landing.what.eyebrow': 'What it is',
     'landing.what.title': 'A desktop CAD app that does not reinvent the wheel.',
     'landing.what.body':
-      'Cota CAD runs on your own computer and drives open source 3D engines that already work, instead of building a new one.',
+      'Cota runs on your own computer and drives open source 3D engines that already work, instead of building a new one.',
     'landing.what.platformsTitle': 'Runs on',
     'landing.what.windows': 'Windows',
     'landing.what.mac': 'Mac',
@@ -38,7 +38,7 @@ export const landing = define({
     'landing.prompt.eyebrow': 'Feature 1',
     'landing.prompt.title': 'Describe the part, and your agents design it.',
     'landing.prompt.body':
-      'Cota CAD detects the coding agents already on your machine and puts them to work on your design.',
+      'Cota detects the coding agents already on your machine and puts them to work on your design.',
     'landing.prompt.step1Title': 'Write a prompt',
     'landing.prompt.step1Body': 'Say what you need in plain words.',
     'landing.prompt.step1Example': 'A phone stand with a slot for the charging cable',
@@ -53,14 +53,14 @@ export const landing = define({
     'landing.reverse.eyebrow': 'Feature 2',
     'landing.reverse.title': 'Turn a model or a broken 3D scan into a design you can fix.',
     'landing.reverse.body':
-      '3D scans are always problematic: holes, noise, uneven surfaces. Cota CAD reverse-engineers a model or a scan so you can repair it and keep working.',
+      '3D scans are always problematic: holes, noise, uneven surfaces. Cota reverse-engineers a model or a scan so you can repair it and keep working.',
     'landing.reverse.before': 'Before: raw scan',
     'landing.reverse.after': 'After: repaired model',
     'landing.reverse.drawingAlt': 'On the left a scan full of holes and loose points, on the right the same part as a clean solid.',
 
     'landing.make.eyebrow': 'Feature 3',
     'landing.make.title': 'Ready for 3D printers and CNC machines.',
-    'landing.make.body': 'The models Cota CAD generates are optimized to be used on 3D printers and CNC machines.',
+    'landing.make.body': 'The models Cota generates are optimized to be used on 3D printers and CNC machines.',
     'landing.make.printer': '3D printer',
     'landing.make.cnc': 'CNC machine',
     'landing.make.drawingAlt': 'One part, sent to a 3D printer and to a CNC machine.',
@@ -92,7 +92,7 @@ export const landing = define({
     'landing.examples.all': 'See all shared designs',
 
     'landing.status.eyebrow': 'Status',
-    'landing.status.title': 'Cota CAD is not released yet.',
+    'landing.status.title': 'Cota is not released yet.',
     'landing.status.body':
       'The desktop app is still being built. You can already look at shared designs and sign in with GitHub.',
     'landing.status.badge': 'Not released yet',
