@@ -6,7 +6,7 @@ insert into public.designs
 values
   ('00000000-0000-4000-8000-000000000001', null, null,
    'Phone stand',
-   'An adjustable-angle desk stand that holds a phone upright with a cable slot at the base.',
+   'A desk stand that holds a phone at a fixed tilt, with a cable slot in the base.',
    'Make a phone stand for a desk. Base 80 mm wide and 70 mm deep, 6 mm thick. A back rest tilted 70 degrees from the table, 100 mm tall. A front lip 12 mm high with a 12 mm wide cable slot in the base. Round every outside edge with 2 mm.',
    'freecad', 'prompt', '/media/examples/phone-stand.webp',
    true, true, true, true),
