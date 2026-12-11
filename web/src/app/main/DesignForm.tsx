@@ -714,12 +714,15 @@ function Editor({ userId, lang, loaded }: { userId: string; lang: Lang; loaded: 
                       onChange={(v) => setItemShared(item.key, v)}
                     />
                   </div>
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    label={t(lang, 'app.form.removeFile', { name: item.name })}
+                  <button
+                    type="button"
+                    className="btn ghost small"
+                    aria-label={t(lang, 'app.form.removeFile', { name: item.name })}
+                    title={t(lang, 'app.form.removeFile', { name: item.name })}
                     onClick={() => removeItem(item)}
-                  />
+                  >
+                    <Icon name="cross" size={16} />
+                  </button>
                   <div className="df-file-meta">
                     <span className="badge">{t(lang, item.kind === 'agent' ? 'app.form.fileAgent' : 'app.form.fileSkill')}</span>
                     {item.file && <span>{t(lang, 'app.form.fileSize', { size: Math.max(1, Math.round(item.file.size / 1024)) })}</span>}
