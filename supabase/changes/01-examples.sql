@@ -14,31 +14,31 @@ values
    'Spur gear',
    'A spur gear with an involute tooth profile, a centre bore and a keyway.',
    'Make a spur gear with module 2, 20 teeth, 20 degree pressure angle and 10 mm face width. Centre bore 8 mm with a 2 mm keyway. Add a 1 mm chamfer on both faces.',
-   'openscad', 'prompt', '/media/examples/spur-gear.webp',
+   'openscad', 'prompt', '/media/examples/gear.webp',
    true, true, true, true),
   ('00000000-0000-4000-8000-000000000003', null, null,
    'Print-in-place hinge',
    'A two-leaf hinge that prints assembled, with a clearance gap around the pin.',
    'Make a print-in-place hinge: two leaves 30 mm by 25 mm by 3 mm, three knuckles on each side of a 5 mm pin, and 0.4 mm clearance between the moving parts. Two countersunk screw holes in each leaf.',
-   'solidcraft', 'prompt', '/media/examples/print-in-place-hinge.webp',
+   'solidcraft', 'prompt', '/media/examples/hinge.webp',
    true, true, true, true),
   ('00000000-0000-4000-8000-000000000004', null, null,
    'Electronics enclosure',
    'A two-part box with a snap-fit lid, screw posts for a board and a cut-out for a USB connector.',
    'Make an enclosure for a circuit board 60 mm by 40 mm. Inside size 66 mm by 46 mm by 22 mm, walls 2 mm. Four screw posts for M2.5 screws at 3.5 mm from the board corners. A lid that closes with a lip, and a 9 mm by 4 mm opening for USB in one short wall.',
-   'freecad', 'prompt', '/media/examples/electronics-enclosure.webp',
+   'freecad', 'prompt', '/media/examples/enclosure.webp',
    true, true, true, true),
   ('00000000-0000-4000-8000-000000000005', null, null,
    'Shelf bracket',
    'An L-shaped wall bracket with a diagonal rib and two screw holes in each arm.',
    'Make an L-shaped shelf bracket: 120 mm tall wall arm and 100 mm deep shelf arm, 25 mm wide, 5 mm thick, with a diagonal rib 5 mm thick joining the arms. Two 5 mm screw holes in each arm, countersunk on the face.',
-   'openscad', 'prompt', '/media/examples/shelf-bracket.webp',
+   'openscad', 'prompt', '/media/examples/bracket.webp',
    true, true, true, true),
   ('00000000-0000-4000-8000-000000000006', null, null,
    'Repaired scan',
    'A scanned part with a hole in its mesh, rebuilt as a clean solid with its main faces and holes recovered.',
    'Reverse-engineer this scanned part. Fit planes to the flat faces and cylinders to the holes, fill the gap in the mesh, and rebuild it as a solid I can edit with the dimensions listed.',
-   'solidcraft', 'reverse', '/media/examples/repaired-scan.webp',
+   'solidcraft', 'reverse', '/media/examples/scan-repair.webp',
    true, true, true, true)
 on conflict (id) do nothing;
 
@@ -274,3 +274,15 @@ Steps:
 Output: the solid, a list of fitted planes and holes with their measured values, and the largest deviation from the scan.
 $md$)
 on conflict (id) do nothing;
+
+-- Image paths, also for a database where the rows above already existed.
+update public.designs d set image_path = v.path
+from (values
+  ('00000000-0000-4000-8000-000000000001'::uuid, '/media/examples/phone-stand.webp'),
+  ('00000000-0000-4000-8000-000000000002'::uuid, '/media/examples/gear.webp'),
+  ('00000000-0000-4000-8000-000000000003'::uuid, '/media/examples/hinge.webp'),
+  ('00000000-0000-4000-8000-000000000004'::uuid, '/media/examples/enclosure.webp'),
+  ('00000000-0000-4000-8000-000000000005'::uuid, '/media/examples/bracket.webp'),
+  ('00000000-0000-4000-8000-000000000006'::uuid, '/media/examples/scan-repair.webp')
+) as v(id, path)
+where d.id = v.id;
