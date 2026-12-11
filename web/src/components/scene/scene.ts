@@ -38,6 +38,7 @@ export interface SceneHandle {
   setProgress(p: number): void;
   setTheme(theme: Theme): void;
   setPointer(x: number, y: number): void;
+  setScroll(v: number): void;
   resize(): void;
   render(time: number): void;
   dispose(): void;
@@ -409,11 +410,19 @@ export function mountScene(
     pointer.y = y;
   }
 
+  // 0 while the hero is in view, 1 when it has scrolled away: the part turns to show its side
+  const scroll = { v: 0, c: 0 };
+  function setScroll(v: number) {
+    scroll.v = clamp01(v);
+  }
+
   function render(time: number) {
     pointer.cx += (pointer.x - pointer.cx) * 0.05;
     pointer.cy += (pointer.y - pointer.cy) * 0.05;
-    pivot.rotation.y = Math.sin(time * 0.00012) * 0.45 + pointer.cx * 0.2;
-    pivot.rotation.x = pointer.cy * 0.08;
+    scroll.c += (scroll.v - scroll.c) * 0.12;
+    const s = easeIO(scroll.c);
+    pivot.rotation.y = Math.sin(time * 0.00012) * 0.45 + pointer.cx * 0.2 - s * 1.1;
+    pivot.rotation.x = pointer.cy * 0.08 + s * 0.35;
     renderer.render(scene, camera);
   }
 
@@ -425,6 +434,7 @@ export function mountScene(
     setProgress,
     setTheme,
     setPointer,
+    setScroll,
     resize,
     render,
     dispose() {
