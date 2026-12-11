@@ -4,7 +4,7 @@ import { supabase } from '../../lib/supabase';
 import { t } from '../../i18n';
 import { useLang } from '../../i18n/react';
 import { ExampleBadge, KindLabel, EngineLabel, ReplicateCount } from './Badges';
-import { designColumns, imageUrl, sortDesigns, useLiveCounts, type DesignKind, type PublicDesign } from './data';
+import { designColumns, imageUrl, sortDesigns, useLiveFeed, type DesignKind, type PublicDesign } from './data';
 
 type Load = { status: 'loading' } | { status: 'error' } | { status: 'ready'; rows: PublicDesign[] };
 
@@ -96,7 +96,7 @@ export default function Explore() {
   const kind: DesignKind | null = kindParam === 'prompt' || kindParam === 'reverse' ? kindParam : null;
   const [load, setLoad] = useState<Load>({ status: 'loading' });
   const [attempt, setAttempt] = useState(0);
-  const live = useLiveCounts();
+  const { counts: live, connected } = useLiveFeed();
 
   useEffect(() => {
     let ignore = false;
@@ -210,6 +210,7 @@ export default function Explore() {
             <p className="mono" role="status" style={{ color: 'var(--text-muted)' }}>
               {t(lang, 'public.explore.results', { count: rows.length })}
             </p>
+            {connected ? (
             <span className="badge pass">
               <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
                 <circle cx={12} cy={12} r={3} />
@@ -217,6 +218,7 @@ export default function Explore() {
               </svg>
               {t(lang, 'public.live')}
             </span>
+            ) : null}
           </div>
           <div className="grid-3">
             {rows.map((d) => <DesignCard key={d.id} design={d} count={live[d.id] ?? d.replicate_count} />)}

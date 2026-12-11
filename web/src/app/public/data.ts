@@ -48,13 +48,17 @@ export function sortDesigns(rows: PublicDesign[]): PublicDesign[] {
   );
 }
 
-/** Live replicate counts from the `replications-feed` channel, by design id. */
-export function useLiveCounts(): Record<string, number> {
+/**
+ * Live replicate counts from the `replications-feed` channel, by design id.
+ * `connected` is true only while the channel is joined; when it is refused the counts stay those of the query.
+ */
+export function useLiveFeed(): { counts: Record<string, number>; connected: boolean } {
   const [counts, setCounts] = useState<Record<string, number>>({});
+  const [connected, setConnected] = useState(false);
   useEffect(() => {
     let channel: ReturnType<typeof supabase.channel> | null = null;
     let stopped = false;
-    supabase.realtime.setAuth().then(() => {
+    supabase.realtime.setAuth().finally(() => {
       if (stopped) return;
       channel = supabase
         .channel('replications-feed', { config: { private: true } })
@@ -62,12 +66,16 @@ export function useLiveCounts(): Record<string, number> {
           const { design_id, replicate_count } = payload as { design_id: string; replicate_count: number };
           setCounts((c) => ({ ...c, [design_id]: replicate_count }));
         })
-        .subscribe();
+        .subscribe((status) => setConnected(status === 'SUBSCRIBED'));
     });
     return () => {
       stopped = true;
       if (channel) supabase.removeChannel(channel);
     };
   }, []);
-  return counts;
+  return { counts, connected };
+}
+
+export function useLiveCounts(): Record<string, number> {
+  return useLiveFeed().counts;
 }
