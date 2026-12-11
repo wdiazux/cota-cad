@@ -191,7 +191,7 @@ export default function DesignPage() {
   if (load.state === 'notFound' || load.state === 'error') {
     return (
       <div className="stack" role={load.state === 'error' ? 'alert' : undefined}>
-        <p>{t(lang, load.state === 'error' ? 'public.error.load' : 'public.design.notFound')}</p>
+        <p>{t(lang, load.state === 'error' ? 'public.design.error' : 'public.design.notFound')}</p>
         <div className="row">
           {load.state === 'error' && (
             <button type="button" className="btn" onClick={retry}>{t(lang, 'public.error.retry')}</button>
