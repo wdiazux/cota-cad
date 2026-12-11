@@ -6,47 +6,36 @@ gsap.defaults({ ease: 'power2.out', duration: 0.5 });
 
 const mm = gsap.matchMedia();
 
+// Elements are hidden only here, in the motion-allowed branch: without JS or under reduced motion all stay visible.
 mm.add(
   {
     wide: '(min-width: 821px) and (prefers-reduced-motion: no-preference)',
     narrow: '(max-width: 820px) and (prefers-reduced-motion: no-preference)',
   },
   (ctx) => {
-    const travel = ctx.conditions?.wide ? 24 : 16;
+    const travel = ctx.conditions?.wide ? 16 : 12;
+    const inView = (el: Element) => el.getBoundingClientRect().top < window.innerHeight * 0.92;
 
-    // Hero: headline, then lede, then buttons; the buttons stay clickable throughout.
-    gsap
-      .timeline()
-      .from('#hero .badge', { autoAlpha: 0, y: travel / 2 })
-      .from('[data-hero-title]', { autoAlpha: 0, y: travel, duration: 0.6 }, '-=0.3')
-      .from('[data-hero-lede]', { autoAlpha: 0, y: travel }, '-=0.3')
-      .from('[data-hero-cta] > *', { y: travel / 2, stagger: 0.07 }, '-=0.3')
-      .from('#hero .hero-facts', { autoAlpha: 0 }, '-=0.2')
-      .from('[data-scene-slot]', { autoAlpha: 0, scale: 0.96, duration: 0.8 }, 0.2);
-
-    // Section heads, cards and drawings: once, as they enter.
-    const reveals = gsap.utils.toArray<HTMLElement>('[data-reveal]').filter((el) => !el.closest('#hero') && !el.hasAttribute('data-step'));
+    // Section heads, cards and drawings below the fold fade in once as they enter; nothing is ever hidden again.
+    const reveals = gsap.utils
+      .toArray<HTMLElement>('[data-reveal]')
+      .filter((el) => !el.closest('#hero') && !el.hasAttribute('data-step') && !inView(el));
+    gsap.set(reveals, { autoAlpha: 0, y: travel });
     ScrollTrigger.batch(reveals, {
-      start: 'top 88%',
+      start: 'top 92%',
       once: true,
-      onEnter: (els) => {
-        const inView = els.filter((el) => el.getBoundingClientRect().bottom > 0);
-        if (inView.length) gsap.from(inView, { autoAlpha: 0, y: travel, stagger: 0.07 });
-      },
+      onEnter: (els) => gsap.to(els, { autoAlpha: 1, y: 0, stagger: 0.07, overwrite: true }),
     });
 
     // Prompt steps appear in their order: prompt -> model -> export.
     const steps = gsap.utils.toArray<HTMLElement>('[data-step]');
-    if (steps.length) {
+    if (steps.length && !inView(steps[0])) {
+      gsap.set(steps, { autoAlpha: 0, y: travel });
       ScrollTrigger.create({
         trigger: steps[0],
-        start: 'top 85%',
+        start: 'top 92%',
         once: true,
-        onEnter: () => {
-          if (steps[steps.length - 1].getBoundingClientRect().bottom > 0) {
-            gsap.from(steps, { autoAlpha: 0, y: travel, stagger: 0.18 });
-          }
-        },
+        onEnter: () => gsap.to(steps, { autoAlpha: 1, y: 0, stagger: 0.15, overwrite: true }),
       });
     }
   },
