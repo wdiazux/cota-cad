@@ -26,7 +26,7 @@ export const landing = define({
     'landing.film.alt': 'Concept film: a part goes from a written prompt to a 3D model and a printed object.',
     'landing.film.fact1': 'Write a prompt. Get a 3D design.',
     'landing.film.fact2': 'Cota does not reinvent the wheel.',
-    'landing.film.fact3': 'It is free software that drives the open-source engines you know: FreeCAD, solidcraft, OpenSCAD.',
+    'landing.film.fact3': 'It is free software that drives the open-source engines you know: FreeCAD, SolidCraft, OpenSCAD.',
 
     'landing.what.eyebrow': 'What it is',
     'landing.what.title': 'A desktop CAD app that does not reinvent the wheel.',
@@ -40,7 +40,7 @@ export const landing = define({
     'landing.what.freeBody': 'The app is free software.',
     'landing.what.enginesTitle': 'Open source engines underneath',
     'landing.what.freecad': 'FreeCAD',
-    'landing.what.solidcraft': 'solidcraft',
+    'landing.what.solidcraft': 'SolidCraft',
     'landing.what.openscad': 'OpenSCAD',
     'landing.what.makeLine': 'Models are optimized to be used on 3D printers and CNC machines.',
 
@@ -137,7 +137,7 @@ export const landing = define({
     'landing.film.alt': 'Video conceptual: una pieza pasa de un prompt escrito a un modelo 3D y a un objeto impreso.',
     'landing.film.fact1': 'Escribe un prompt. Obtén un diseño 3D.',
     'landing.film.fact2': 'Cota no reinventa la rueda.',
-    'landing.film.fact3': 'Es software libre que maneja los motores de código abierto que ya conoces: FreeCAD, solidcraft, OpenSCAD.',
+    'landing.film.fact3': 'Es software libre que maneja los motores de código abierto que ya conoces: FreeCAD, SolidCraft, OpenSCAD.',
 
     'landing.what.eyebrow': 'Qué es',
     'landing.what.title': 'Una app CAD de escritorio que no reinventa la rueda.',
@@ -151,7 +151,7 @@ export const landing = define({
     'landing.what.freeBody': 'La app es software libre.',
     'landing.what.enginesTitle': 'Motores de código abierto por debajo',
     'landing.what.freecad': 'FreeCAD',
-    'landing.what.solidcraft': 'solidcraft',
+    'landing.what.solidcraft': 'SolidCraft',
     'landing.what.openscad': 'OpenSCAD',
     'landing.what.makeLine': 'Los modelos se optimizan para usarse en impresoras 3D y máquinas CNC.',
 
