@@ -552,11 +552,10 @@ function Editor({ userId, lang, loaded }: { userId: string; lang: Lang; loaded: 
             <div className="stack" style={{ ['--gap' as string]: 'var(--s2)' }}>
               <div data-demo="field-project">
                 <TextInput
-                  maxLength={120}
                   label={t(lang, 'app.form.project')}
                   description={t(lang, 'app.form.projectHelp')}
                   value={values.project}
-                  onChange={(v) => set('project', v)}
+                  onChange={(v) => set('project', v.slice(0, 120))}
                   isOptional
                 />
               </div>
@@ -579,10 +578,9 @@ function Editor({ userId, lang, loaded }: { userId: string; lang: Lang; loaded: 
 
             <div data-demo="field-title">
               <TextInput
-                maxLength={160}
                 label={t(lang, 'app.form.title')}
                 value={values.title}
-                onChange={(v) => set('title', v)}
+                onChange={(v) => set('title', v.slice(0, 160))}
                 isRequired
                 status={fieldErrors.title ? { type: 'error', message: fieldErrors.title } : undefined}
               />
