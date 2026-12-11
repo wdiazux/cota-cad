@@ -319,7 +319,7 @@ function Editor({ userId, lang, loaded }: { userId: string; lang: Lang; loaded: 
           .from('design-files')
           .upload(path, item.file, { upsert: true, contentType: 'text/plain' });
         fail(uploadError);
-        const content = await item.file.text();
+        const content = item.kind !== 'model' && item.file.size <= 20000 ? await item.file.text() : null;
         const { data, error } = await supabase
           .from('design_files')
           .insert({ design_id: id, kind: item.kind, name: item.name, path, size_bytes: item.file.size, shared: item.shared, content })
