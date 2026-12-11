@@ -4,6 +4,7 @@ import { supabase } from '../../lib/supabase';
 import { t } from '../../i18n';
 import { useLang } from '../../i18n/react';
 import { ExampleBadge, KindLabel, EngineLabel, ReplicateCount } from './Badges';
+import './public.css';
 import { designColumns, imageUrl, sortDesigns, useLiveFeed, type DesignKind, type PublicDesign } from './data';
 
 type Load = { status: 'loading' } | { status: 'error' } | { status: 'ready'; rows: PublicDesign[] };
@@ -58,9 +59,10 @@ function DesignCard({ design, count }: { design: PublicDesign; count: number }) 
     <Link
       to={`/explore/${design.id}`}
       data-demo="explore-card"
-      className="card stack"
+      className="card stack design-card"
       style={{ color: 'inherit', textDecoration: 'none', minWidth: 0 }}
     >
+      <div className="design-card-frame">
       {src && !broken ? (
         <img
           onError={() => setBroken(true)}
@@ -74,6 +76,7 @@ function DesignCard({ design, count }: { design: PublicDesign; count: number }) 
       ) : (
         <Placeholder label={src ? design.title : undefined} />
       )}
+      </div>
       <div className="row" style={{ gap: 'var(--s2)' }}>
         {design.is_example && <ExampleBadge />}
         <span className="badge"><KindLabel kind={design.kind} /></span>
