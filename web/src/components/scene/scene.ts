@@ -339,7 +339,7 @@ export function mountScene(
     solidMat.color = new Color(p.solid);
     edgeMat.color = new Color(p.edge);
     glowMat.color = new Color(p.edge);
-    glowMat.opacity = theme === 'dark' ? 0.16 : 0.1;
+    glowMat.opacity = theme === 'dark' ? 0.16 : 0.06;
     glowMat.blending = theme === 'dark' ? AdditiveBlending : NormalBlending;
     gridMat.color = new Color(p.edge);
     gridMat.opacity = theme === 'dark' ? 0.22 : 0.2;
