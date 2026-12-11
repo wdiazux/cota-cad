@@ -313,12 +313,12 @@ export function mountScene(
     const h = canvas.clientHeight || 1;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    const r = 3.55;
+    const r = 3.05;
     const vfov = (camera.fov * Math.PI) / 180;
     const hfov = 2 * Math.atan(Math.tan(vfov / 2) * camera.aspect);
     const dist = r / Math.sin(Math.min(vfov, hfov) / 2);
     camera.position.copy(new Vector3(0.62, 0.42, 1).normalize().multiplyScalar(dist));
-    camera.lookAt(0, 0, 0);
+    camera.lookAt(0, -0.25, 0);
     camera.updateProjectionMatrix();
   }
 
