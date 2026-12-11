@@ -245,7 +245,7 @@ export default function DesignPage() {
   }
 
   return (
-    <article className="stack">
+    <article className="stack" style={{ '--gap': 'var(--s6)' } as React.CSSProperties}>
       <Link to="/explore" className="mono">← {t(lang, 'public.design.back')}</Link>
 
       <div className="split" style={{ alignItems: 'start' }}>
@@ -298,7 +298,7 @@ export default function DesignPage() {
               <span className={message.kind === 'done' ? 'badge pass' : 'badge fail'}>{message.text}</span>
             )}
           </div>
-          {session.user && <p className="mono" style={{ color: 'var(--text-muted)', margin: 0 }}>{t(lang, 'public.replicate.combined')}</p>}
+          <p className="mono" style={{ color: 'var(--text-muted)', margin: 0 }}>{t(lang, 'public.replicate.combined')}</p>
         </div>
       </div>
 
