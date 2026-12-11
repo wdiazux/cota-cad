@@ -153,7 +153,7 @@ function DesignCard({ design }: { design: DesignRow }) {
 
 export default function MyDesigns() {
   const lang = useLang();
-  const { loading: sessionLoading, user } = useSession();
+  const { loading: sessionLoading, user, profile } = useSession();
   const { loading, failed, data, reload } = useMyDesigns(user?.id);
 
   const groups = useMemo(() => {
@@ -182,6 +182,18 @@ export default function MyDesigns() {
     <div className="stack" style={{ '--gap': 'var(--s6)' } as React.CSSProperties}>
       <div className="mine-head">
         <div>
+          {profile && (
+            <p className="mine-profile">
+              {profile.avatar_url ? (
+                <img src={profile.avatar_url} alt="" width={36} height={36} />
+              ) : (
+                <span className="mine-avatar" aria-hidden="true">{profile.username.slice(0, 1).toUpperCase()}</span>
+              )}
+              <span>
+                {t(lang, 'app.list.signedInAs')} <strong>@{profile.username}</strong>
+              </span>
+            </p>
+          )}
           <h1>{t(lang, 'app.list.title')}</h1>
           <p>{t(lang, 'app.list.lead')}</p>
         </div>
