@@ -7,13 +7,19 @@ const { lang } = Astro.props;
 <section id="hero" class="hero grid-bg" aria-labelledby="hero-title">
   <div class="wrap split hero-split">
     <div class="stack hero-text" style="--gap: 20px">
-      <p class="badge soon" data-reveal>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-          <circle cx="12" cy="12" r="9" />
-          <path d="M12 7v5l3 2" />
-        </svg>
-        <span>{t(lang, 'landing.hero.badge')}</span>
-      </p>
+      <div class="row hero-status" data-reveal>
+        <p class="badge soon">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" />
+          </svg>
+          <span>{t(lang, 'landing.hero.badge')}</span>
+        </p>
+        <p class="hero-soon mono">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="13" rx="2" /><path d="M8 21h8M12 17v4" /></svg>
+          <span>{t(lang, 'landing.hero.soon')}</span>
+        </p>
+      </div>
       <h1 id="hero-title" data-hero-title>
         {t(lang, 'landing.hero.title')}<br />
         <span class="hero-accent">{t(lang, 'landing.hero.titleAccent')}</span>
@@ -43,7 +49,9 @@ const { lang } = Astro.props;
   }
   .hero-text { min-width: 0; }
   .hero h1 { margin: 0; font-size: clamp(2.1rem, 1.2rem + 3vw, 3.6rem); letter-spacing: -0.03em; }
-  .hero .badge { align-self: flex-start; }
+  .hero .badge { align-self: flex-start; margin: 0; }
+  .hero-status { --gap: var(--s3); }
+  .hero-soon { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-size: 0.8rem; color: var(--text-muted); }
   .hero-accent { color: var(--cta); display: block; text-wrap: balance; }
   @media (min-width: 1100px) { .hero h1 { white-space: nowrap; } } .hero [data-hero-cta] .btn { white-space: nowrap; }
   .hero-facts { margin: var(--s2) 0 0; color: var(--text-muted); font-size: 0.85rem; }

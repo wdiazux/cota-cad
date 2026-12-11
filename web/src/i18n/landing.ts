@@ -10,6 +10,7 @@ export const landing = define({
     'landing.nav.signin': 'Sign in',
 
     'landing.hero.badge': 'Not released yet',
+    'landing.hero.soon': 'Application available soon',
     'landing.hero.title': 'Write a prompt.',
     'landing.hero.titleAccent': 'Get a 3D design.',
     'landing.hero.lede':
@@ -77,6 +78,8 @@ export const landing = define({
     'landing.share.title': 'Every design carries what made it, and you choose what to share.',
     'landing.share.body':
       'A project can hold many designs. Each design keeps its skills, its agents and a concept image. You pick which of them to share, so others can replicate the design.',
+    'landing.share.communityBadge': 'Community ready',
+    'landing.share.community': 'The community is ready today: sign in with GitHub, have your profile and share designs now.',
     'landing.share.skills': 'Skills',
     'landing.share.skillsBody': 'The instructions the agents followed.',
     'landing.share.agents': 'Agents',
@@ -118,6 +121,7 @@ export const landing = define({
     'landing.nav.signin': 'Entrar',
 
     'landing.hero.badge': 'Aún no publicado',
+    'landing.hero.soon': 'Aplicación disponible pronto',
     'landing.hero.title': 'Escribe un prompt.',
     'landing.hero.titleAccent': 'Obtén un diseño 3D.',
     'landing.hero.lede':
@@ -185,6 +189,8 @@ export const landing = define({
     'landing.share.title': 'Cada diseño lleva lo que lo hizo posible, y tú eliges qué compartir.',
     'landing.share.body':
       'Un proyecto puede tener muchos diseños. Cada diseño guarda sus skills, sus agentes y una imagen conceptual. Tú eliges cuáles compartir, para que otros puedan replicar el diseño.',
+    'landing.share.communityBadge': 'Comunidad lista',
+    'landing.share.community': 'La comunidad ya está lista: entra con GitHub, ten tu perfil y comparte diseños ahora.',
     'landing.share.skills': 'Skills',
     'landing.share.skillsBody': 'Las instrucciones que siguieron los agentes.',
     'landing.share.agents': 'Agentes',

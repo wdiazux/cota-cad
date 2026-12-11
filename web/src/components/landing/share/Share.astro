@@ -15,6 +15,13 @@ const rows = [
       <span class="eyebrow">{t(lang, 'landing.share.eyebrow')}</span>
       <h2>{t(lang, 'landing.share.title')}</h2>
       <p class="lede">{t(lang, 'landing.share.body')}</p>
+      <div class="community">
+        <span class="badge pass">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+          {t(lang, 'landing.share.communityBadge')}
+        </span>
+        <p>{t(lang, 'landing.share.community')}</p>
+      </div>
       <div class="row">
         <a class="btn primary" data-set-lang={lang} href="/app/explore">{t(lang, 'landing.share.cta')}</a>
       </div>
@@ -72,6 +79,8 @@ const rows = [
 </section>
 
 <style>
+  .community { display: grid; gap: var(--s2); justify-items: start; padding: var(--s4); border: 1px solid var(--line); border-left: 2px solid var(--pass); border-radius: var(--radius-panel); background: var(--bg-2); }
+  .community p { margin: 0; color: var(--text); }
   .design { padding: var(--s4); display: grid; gap: var(--s4); min-width: 0; }
   .sketch { border: 1px solid var(--line); border-radius: var(--radius-panel); background-color: var(--bg); overflow: hidden; }
   .sketch svg { display: block; width: 100%; height: auto; }
