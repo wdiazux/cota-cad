@@ -83,6 +83,15 @@
       new ResizeObserver(() => scene.resize()).observe(root);
       window.addEventListener('site:theme', () => scene.setTheme(theme()));
       document.fonts.ready.then(() => scene.setTheme(theme()));
+      const hero = root.closest('section') ?? root;
+      window.addEventListener(
+        'scroll',
+        () => {
+          const r = hero.getBoundingClientRect();
+          scene.setScroll(-r.top / Math.max(1, r.height * 0.8));
+        },
+        { passive: true },
+      );
       window.addEventListener(
         'pointermove',
         (e) => {
