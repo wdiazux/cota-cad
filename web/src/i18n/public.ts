@@ -54,7 +54,7 @@ export const pub = define({
     'public.replicate.offline': 'No connection. Try again.',
     'public.live': 'Live',
     'public.engine.freecad': 'FreeCAD',
-    'public.engine.solidcraft': 'SolidCraft',
+    'public.engine.solidcraft': 'solidcraft',
     'public.engine.openscad': 'OpenSCAD',
   },
 });
