@@ -36,6 +36,7 @@ export const app = define({
     'app.list.failed': 'Your designs could not be loaded.',
     'app.list.lead': 'Your designs, grouped by project. Switch what others may replicate on each one.',
     'app.list.count': 'Designs: {count}',
+    'app.list.signedInAs': 'Signed in as',
 
     'app.form.newTitle': 'Share a design',
     'app.form.editTitle': 'Edit design',
@@ -123,6 +124,7 @@ export const app = define({
     'app.list.failed': 'No se pudieron cargar tus diseños.',
     'app.list.lead': 'Tus diseños, agrupados por proyecto. Elige en cada uno lo que otros pueden replicar.',
     'app.list.count': 'Diseños: {count}',
+    'app.list.signedInAs': 'Sesión iniciada como',
     'app.form.newTitle': 'Comparte un diseño',
     'app.form.editTitle': 'Editar diseño',
     'app.form.project': 'Proyecto',
