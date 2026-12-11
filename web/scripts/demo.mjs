@@ -188,5 +188,15 @@ await step('seen in My designs', async () => {
   if (shownId !== designId) throw new Error(`card id ${shownId} differs from saved id ${designId}`);
 });
 
+await step('demo design deleted', async () => {
+  await page.goto(`${site}/app/d/${designId}/edit`);
+  await page.locator('[data-demo="delete-design"]').first().click();
+  await page.locator('[data-demo="confirm-delete"]').first().click();
+  await page.waitForURL((url) => /\/app\/?$/.test(url.pathname));
+  await page.locator('[data-demo="new-design"]').first().waitFor();
+  const left = page.locator(`[data-demo="design-card"][data-design-id="${designId}"]`);
+  if (await left.count()) throw new Error(`design ${designId} still listed after delete`);
+});
+
 await browser.close();
 console.log(`done ${stepNumber} steps`);
