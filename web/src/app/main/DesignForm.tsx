@@ -552,6 +552,7 @@ function Editor({ userId, lang, loaded }: { userId: string; lang: Lang; loaded: 
             <div className="stack" style={{ ['--gap' as string]: 'var(--s2)' }}>
               <div data-demo="field-project">
                 <TextInput
+                  maxLength={120}
                   label={t(lang, 'app.form.project')}
                   description={t(lang, 'app.form.projectHelp')}
                   value={values.project}
@@ -578,6 +579,7 @@ function Editor({ userId, lang, loaded }: { userId: string; lang: Lang; loaded: 
 
             <div data-demo="field-title">
               <TextInput
+                maxLength={160}
                 label={t(lang, 'app.form.title')}
                 value={values.title}
                 onChange={(v) => set('title', v)}
@@ -588,6 +590,7 @@ function Editor({ userId, lang, loaded }: { userId: string; lang: Lang; loaded: 
 
             <div data-demo="field-summary">
               <TextArea
+                htmlMaxLength={1000}
                 label={t(lang, 'app.form.summary')}
                 description={t(lang, 'app.form.summaryHelp')}
                 value={values.summary}
@@ -623,6 +626,7 @@ function Editor({ userId, lang, loaded }: { userId: string; lang: Lang; loaded: 
 
             <div data-demo="field-prompt">
               <TextArea
+                htmlMaxLength={8000}
                 label={t(lang, 'app.form.prompt')}
                 value={values.prompt}
                 onChange={(v) => set('prompt', v)}
