@@ -19,7 +19,12 @@ export function Header() {
   return (
     <header className="app-header">
       <div className="wrap">
-        <a href="/" style={{ color: 'var(--text)', textDecoration: 'none', font: '600 1.05rem var(--font-heading)' }}>
+        <a className="row" href="/" style={{ gap: 10, color: 'var(--text)', textDecoration: 'none', font: '600 1.05rem var(--font-heading)' }}>
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false">
+            <path d="M16 4 27 10v12l-11 6L5 22V10Z" stroke="var(--accent)" strokeWidth="1.75" />
+            <path d="m16 16 11-6M16 16 5 10M16 16v12" stroke="var(--accent)" strokeWidth="1.75" />
+            <path d="M4 31h24" stroke="var(--cta)" strokeWidth="1.75" />
+          </svg>
           {t(lang, 'common.brand')}
         </a>
         <nav>
