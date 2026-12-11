@@ -19,6 +19,14 @@ export const landing = define({
     'landing.hero.facts': 'Windows · Mac · Linux · Free software',
     'landing.hero.sceneAlt': 'A mechanical part taking shape: scan points, then edges, then a solid with its dimensions.',
 
+    'landing.film.eyebrow': 'Concept',
+    'landing.film.title': 'How Cota could look',
+    'landing.film.label': 'A concept film. The app is not released yet.',
+    'landing.film.alt': 'Concept film: a part goes from a written prompt to a 3D model and a printed object.',
+    'landing.film.fact1': 'A desktop app for Windows, Mac and Linux.',
+    'landing.film.fact2': 'Free software that does not reinvent the wheel.',
+    'landing.film.fact3': 'It drives FreeCAD, solidcraft and OpenSCAD.',
+
     'landing.what.eyebrow': 'What it is',
     'landing.what.title': 'A desktop CAD app that does not reinvent the wheel.',
     'landing.what.body':
@@ -118,6 +126,14 @@ export const landing = define({
     'landing.hero.cta.signin': 'Entrar con GitHub',
     'landing.hero.facts': 'Windows · Mac · Linux · Software libre',
     'landing.hero.sceneAlt': 'Una pieza mecánica que toma forma: puntos de escaneo, luego aristas, luego un sólido con sus cotas.',
+
+    'landing.film.eyebrow': 'Concepto',
+    'landing.film.title': 'Cómo podría verse Cota',
+    'landing.film.label': 'Un video conceptual. La aplicación aún no está publicada.',
+    'landing.film.alt': 'Video conceptual: una pieza pasa de un prompt escrito a un modelo 3D y a un objeto impreso.',
+    'landing.film.fact1': 'Una app de escritorio para Windows, Mac y Linux.',
+    'landing.film.fact2': 'Software libre que no reinventa la rueda.',
+    'landing.film.fact3': 'Maneja FreeCAD, solidcraft y OpenSCAD.',
 
     'landing.what.eyebrow': 'Qué es',
     'landing.what.title': 'Una app CAD de escritorio que no reinventa la rueda.',
