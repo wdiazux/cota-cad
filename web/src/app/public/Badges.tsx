@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { t } from '../../i18n';
 import { useLang } from '../../i18n/react';
 import type { DesignKind, Engine } from './data';
@@ -29,8 +30,22 @@ export function EngineLabel({ engine }: { engine: Engine }) {
 
 export function ReplicateCount({ count }: { count: number }) {
   const lang = useLang();
+  const ref = useRef<HTMLSpanElement>(null);
+  const previous = useRef(count);
+  useEffect(() => {
+    if (previous.current === count) return;
+    previous.current = count;
+    if (!ref.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    ref.current.animate(
+      [
+        { color: 'var(--accent)', transform: 'scale(1.15)' },
+        { color: 'inherit', transform: 'scale(1)' },
+      ],
+      { duration: 900, easing: 'ease-out' },
+    );
+  }, [count]);
   return (
-    <span className="mono" style={{ display: "inline-flex", alignItems: "center", gap: "0.4em" }}>
+    <span ref={ref} className="mono" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4em', transformOrigin: 'left center' }}>
       <Svg d="M8 8h11v11H8zM5 16V5h11" />
       {count === 1 ? t(lang, 'public.replicates.one') : t(lang, 'public.replicates', { count })}
     </span>
