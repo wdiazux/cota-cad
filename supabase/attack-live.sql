@@ -28,23 +28,23 @@ do $$ begin
   begin perform public.replicate_design('aaaaaaaa-0000-4000-8000-0000000000d2'); raise notice 'FAIL visitor replicated';
   exception when others then raise notice 'OK visitor cannot replicate (%)', sqlstate; end;
 end $$;
-select case when (select count(*) from public.public_designs where id = 'aaaaaaaa-0000-4000-8000-0000000000d1') = 0 then 'OK visitor: private design not in public_designs' else 'FAIL visitor: private design not in public_designs' end as check;
-select case when (select count(*) from public.public_designs where id = 'aaaaaaaa-0000-4000-8000-0000000000d2' and (prompt is not null or image_path is not null)) = 0 then 'OK visitor: unshared prompt/image hidden' else 'FAIL visitor: unshared prompt/image hidden' end as check;
-select case when (select count(*) from public.search_designs('secret')) = 0 then 'OK visitor: search finds no private or unshared prompt' else 'FAIL visitor: search finds no private or unshared prompt' end as check;
-select case when (select count(*) from public.public_design_rows('ana private') where id = 'aaaaaaaa-0000-4000-8000-0000000000d1') = 0 then 'OK visitor: public_design_rows hides private' else 'FAIL visitor: public_design_rows hides private' end as check;
-select case when (select count(*) from public.design_files where id = 'aaaaaaaa-0000-4000-8000-0000000000f1') = 0 then 'OK visitor: unshared file row hidden' else 'FAIL visitor: unshared file row hidden' end as check;
-select case when (select count(*) from public.design_files where id = 'aaaaaaaa-0000-4000-8000-0000000000f2') = 0 then 'OK visitor: shared file on private design hidden' else 'FAIL visitor: shared file on private design hidden' end as check;
+select case when (select count(*) from public.public_designs where id = 'aaaaaaaa-0000-4000-8000-0000000000d1') = 0 then 'OK visitor: private design not in public_designs' else 'FAIL visitor: private design not in public_designs' end as result;
+select case when (select count(*) from public.public_designs where id = 'aaaaaaaa-0000-4000-8000-0000000000d2' and (prompt is not null or image_path is not null)) = 0 then 'OK visitor: unshared prompt/image hidden' else 'FAIL visitor: unshared prompt/image hidden' end as result;
+select case when (select count(*) from public.search_designs('secret')) = 0 then 'OK visitor: search finds no private or unshared prompt' else 'FAIL visitor: search finds no private or unshared prompt' end as result;
+select case when (select count(*) from public.public_design_rows('ana private') where id = 'aaaaaaaa-0000-4000-8000-0000000000d1') = 0 then 'OK visitor: public_design_rows hides private' else 'FAIL visitor: public_design_rows hides private' end as result;
+select case when (select count(*) from public.design_files where id = 'aaaaaaaa-0000-4000-8000-0000000000f1') = 0 then 'OK visitor: unshared file row hidden' else 'FAIL visitor: unshared file row hidden' end as result;
+select case when (select count(*) from public.design_files where id = 'aaaaaaaa-0000-4000-8000-0000000000f2') = 0 then 'OK visitor: shared file on private design hidden' else 'FAIL visitor: shared file on private design hidden' end as result;
 select case when (select count(*) from public.design_files where id = 'aaaaaaaa-0000-4000-8000-0000000000f3') = 1 then 'OK' else 'FAIL' end as visitor_reads_shared_file;
 select case when (select count(*) from public.public_designs where is_example) = 6 then 'OK' else 'FAIL' end as visitor_sees_6_examples;
-select case when (select count(*) from storage.objects where bucket_id = 'design-files' and name like 'aaaaaaaa-%') = 0 then 'OK visitor: no storage object readable by path of unshared file' else 'FAIL visitor: no storage object readable by path of unshared file' end as check;
+select case when (select count(*) from storage.objects where bucket_id = 'design-files' and name like 'aaaaaaaa-%') = 0 then 'OK visitor: no storage object readable by path of unshared file' else 'FAIL visitor: no storage object readable by path of unshared file' end as result;
 reset role;
 
 -- Bob, another signed-in user
 set local role authenticated;
 set local request.jwt.claims = '{"sub":"bbbbbbbb-0000-4000-8000-000000000002","role":"authenticated"}';
-select case when (select count(*) from public.designs where owner_id = 'aaaaaaaa-0000-4000-8000-000000000001') = 0 then 'OK bob: cannot read ana designs' else 'FAIL bob: cannot read ana designs' end as check;
-select case when (select count(*) from public.projects) = 0 then 'OK bob: cannot read ana projects' else 'FAIL bob: cannot read ana projects' end as check;
-select case when (select count(*) from public.design_files where id in ('aaaaaaaa-0000-4000-8000-0000000000f1', 'aaaaaaaa-0000-4000-8000-0000000000f2')) = 0 then 'OK bob: unshared file hidden' else 'FAIL bob: unshared file hidden' end as check;
+select case when (select count(*) from public.designs where owner_id = 'aaaaaaaa-0000-4000-8000-000000000001') = 0 then 'OK bob: cannot read ana designs' else 'FAIL bob: cannot read ana designs' end as result;
+select case when (select count(*) from public.projects) = 0 then 'OK bob: cannot read ana projects' else 'FAIL bob: cannot read ana projects' end as result;
+select case when (select count(*) from public.design_files where id in ('aaaaaaaa-0000-4000-8000-0000000000f1', 'aaaaaaaa-0000-4000-8000-0000000000f2')) = 0 then 'OK bob: unshared file hidden' else 'FAIL bob: unshared file hidden' end as result;
 do $$ begin
   update public.designs set title = 'hacked' where id = 'aaaaaaaa-0000-4000-8000-0000000000d2';
   if found then raise notice 'FAIL bob changed ana design'; else raise notice 'OK bob cannot change ana design'; end if;
@@ -88,7 +88,7 @@ reset role;
 -- Ana sees bob's replication only as a count
 set local role authenticated;
 set local request.jwt.claims = '{"sub":"aaaaaaaa-0000-4000-8000-000000000001","role":"authenticated"}';
-select case when (select count(*) from public.replications) = 0 then 'OK ana: cannot read bob replications' else 'FAIL ana: cannot read bob replications' end as check;
+select case when (select count(*) from public.replications) = 0 then 'OK ana: cannot read bob replications' else 'FAIL ana: cannot read bob replications' end as result;
 reset role;
 
 rollback;
