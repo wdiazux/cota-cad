@@ -10,7 +10,7 @@ type Load = { status: 'loading' } | { status: 'error' } | { status: 'ready'; row
 
 const kinds: DesignKind[] = ['prompt', 'reverse'];
 
-function Placeholder() {
+function Placeholder({ label }: { label?: string }) {
   const lang = useLang();
   return (
     <div
@@ -34,7 +34,7 @@ function Placeholder() {
         <path d="M8 22l24 12 24-12M32 34v22" />
         <path d="M20 16l24 12" strokeDasharray="3 3" />
       </svg>
-      <span className="mono" style={{ fontSize: '0.8rem' }}>{t(lang, 'public.card.noImage')}</span>
+      <span className="mono" style={{ fontSize: '0.8rem' }}>{label ?? t(lang, 'public.card.noImage')}</span>
     </div>
   );
 }
@@ -52,6 +52,7 @@ function SkeletonCard() {
 function DesignCard({ design, count }: { design: PublicDesign; count: number }) {
   const lang = useLang();
   const src = imageUrl(design.image_path);
+  const [broken, setBroken] = useState(false);
   const author = design.owner_id === null ? t(lang, 'common.brand') : (design.username ?? t(lang, 'common.brand'));
   return (
     <Link
@@ -60,8 +61,9 @@ function DesignCard({ design, count }: { design: PublicDesign; count: number }) 
       className="card stack"
       style={{ color: 'inherit', textDecoration: 'none', minWidth: 0 }}
     >
-      {src ? (
+      {src && !broken ? (
         <img
+          onError={() => setBroken(true)}
           src={src}
           alt={design.title}
           width={640}
@@ -70,7 +72,7 @@ function DesignCard({ design, count }: { design: PublicDesign; count: number }) 
           style={{ width: '100%', height: 'auto', aspectRatio: '4 / 3', objectFit: 'cover', background: 'var(--bg-3)', border: '1px solid var(--line)', borderRadius: 'var(--radius-panel)' }}
         />
       ) : (
-        <Placeholder />
+        <Placeholder label={src ? design.title : undefined} />
       )}
       <div className="row" style={{ gap: 'var(--s2)' }}>
         {design.is_example && <ExampleBadge />}
