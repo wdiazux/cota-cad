@@ -5,6 +5,38 @@ const { lang } = Astro.props;
 ---
 <section id="status" class="section">
   <div class="wrap">
-    <h2>{t(lang, 'landing.status.title')}</h2>
+    <div class="panel-wide grid-bg" data-reveal>
+      <div class="dim" aria-hidden="true"></div>
+      <div class="inner stack" style="--gap: var(--s4)">
+        <span class="badge soon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+          {t(lang, 'landing.status.badge')}
+        </span>
+        <h2>{t(lang, 'landing.status.title')}</h2>
+        <p class="lede">{t(lang, 'landing.status.body')}</p>
+        <div class="row actions">
+          <a class="btn primary" href="/app/explore">{t(lang, 'landing.hero.cta.explore')}</a>
+          <a class="btn ghost" href="/app/login">{t(lang, 'landing.hero.cta.signin')}</a>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
+
+<style>
+  .panel-wide {
+    position: relative; max-width: 880px; margin-inline: auto; text-align: center;
+    background-color: var(--bg-2); border: 1px solid var(--line-strong); border-radius: var(--radius-panel);
+    box-shadow: var(--shadow); overflow: hidden;
+  }
+  .panel-wide .dim { margin: var(--s5) var(--s5) 0; }
+  .inner {
+    align-items: center; padding: var(--s7) var(--s5) var(--s8);
+  }
+  .inner :global(p) { margin-inline: auto; }
+  .actions { justify-content: center; margin-top: var(--s3); }
+  @media (max-width: 820px) {
+    .inner { padding: var(--s6) var(--s4) var(--s7); }
+    .panel-wide .dim { margin: var(--s4) var(--s4) 0; }
+  }
+</style>
